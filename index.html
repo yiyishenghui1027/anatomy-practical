@@ -28,7 +28,7 @@ main{padding:38px 0 28px}.hero{margin-bottom:25px;flex-wrap:wrap}.sub,.muted,sma
 .meta{font-size:14px;color:var(--muted);gap:14px}.meta b{font:600 20px var(--serif);color:var(--blue)}.tag{font-size:13px;border-radius:5px;background:var(--soft);color:var(--deep);padding:3px 10px;display:inline-block}
 .mark{border:none;background:none;padding:6px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:7px}.flag{display:inline-block;border:1.6px solid currentColor;height:15px;width:12px;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);position:relative}.flag:after{position:absolute;content:"";height:8px;width:8px;transform:rotate(45deg);border:1.6px solid;left:0;bottom:-8px}.marked .flag{background:var(--blue)}.marked{color:var(--blue)}
 .q{margin:22px 0 23px;font-size:clamp(21px,2vw,25px);line-height:1.65;text-wrap:pretty}
-.answers{display:grid;gap:11px;margin-bottom:27px}.pick{font-size:18px;text-align:left;white-space:normal;gap:17px;border-radius:11px;padding:12px 17px;min-height:59px;font-family:var(--serif)}.pick span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid #c8d8f1;color:var(--muted);font:16px "Times New Roman",serif}.pick[aria-pressed=true]{background:var(--soft);color:var(--deep);border:1px solid var(--blue);box-shadow:inset 0 0 0 .5px var(--blue);font-weight:bold}.pick[aria-pressed=true] span{background:var(--blue);color:white;border-color:var(--blue)}.pick[aria-pressed=true]:after{content:"✓";margin-left:auto}
+.answers{display:grid;gap:11px;margin-bottom:27px}.pick{font-size:18px;text-align:left;white-space:normal;gap:17px;border-radius:11px;padding:12px 17px;min-height:59px;font-family:var(--serif)}.pick span{flex-shrink:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid #c8d8f1;color:var(--muted);font:16px "Times New Roman",serif}.pick[aria-pressed=true]{background:var(--soft);color:var(--deep);border:1px solid var(--blue);box-shadow:inset 0 0 0 .5px var(--blue);font-weight:bold}.pick[aria-pressed=true] span{background:var(--blue);color:white;border-color:var(--blue)}.pick[aria-pressed=true]:after{content:"✓";margin-left:auto}
 .actions{margin-top:auto;border-top:1px solid #e1eaf9;padding-top:21px}.actions button{min-width:106px}.actions small{font-size:13px}
 .side{padding:23px 24px}.clock{padding-bottom:21px;border-bottom:1px solid var(--line);margin-bottom:21px}.digit{color:var(--blue);font:500 31px/1.2 "Times New Roman",serif;font-variant-numeric:tabular-nums;letter-spacing:1px}.side h2{font-size:20px}.track{margin:13px 0 19px;border-radius:8px;height:5px;background:#e7effc;overflow:hidden}.track i{display:block;height:100%;background:var(--blue)}
 .map{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.map button{padding:0;aspect-ratio:1;border-radius:8px;position:relative;font:16px var(--sans)}.map .here{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.map .here.chosen{outline:1px solid var(--blue);outline-offset:2px}.map .pin:after,.pinicon{content:"";height:7px;width:7px;display:inline-block;transform:rotate(45deg);background:currentColor}.map .pin:after{position:absolute;right:5px;top:5px}
@@ -141,10 +141,12 @@ const raw=`
 迷走神经背核 u 延髓经橄榄中部横切片上，位于舌下神经核外侧、孤束核内侧的副交感神经核叫什么？ 在第四脑室底下方寻找这三个核的相对位置。 迷走神经背侧核
 孤束核 10 延髓背外侧可见一小束纵行纤维，包绕这束纤维、接收味觉和内脏感觉传入的灰质核团叫什么？ 孤束是纤维束，孤束核是围绕它的灰质。
 孤束 u 在延髓横切片上，迷走神经背核外侧可见小而近圆形的纵行纤维束，传递味觉和内脏感觉。请写出这束白质的名称。 注意题目要求辨认纤维束，周围灰质才是孤束核。
+三叉神经脊束及核 - 延髓横切片背外侧，一条纵行纤维束传递面部痛温觉，紧贴其内侧的是接收这些纤维的灰质核团。请合写这两个结构的名称。 外侧为三叉神经脊束，内侧为三叉神经脊束核。 三叉神经脊束及三叉神经脊束核,三叉神经脊束及脊束核
 三叉神经脊束核 - 延髓外侧区，一条纵行的三叉神经脊束内侧紧邻灰质柱，主要接受面部痛温觉传入。这是什么核？ 在切片上区分外侧的束和内侧的核。
 三叉神经脊束 - 延髓横切片上，背外侧可见一条向上颈髓延伸的纵行纤维束，传递面部痛温觉的初级传入纤维在此下行。这是哪条束？ 脊束在外侧，脊束核在内侧。
 锥体束 u 延髓横切片上，前正中裂两侧的锥体内汇聚着从大脑皮质向脊髓下行的运动纤维。请写出这些纤维束在此处的常用名称。 锥体内的皮质脊髓束在延髓下端大部分交叉。 皮质脊髓束
 #p 脑桥
+斜方体及内侧丘系 10 脑桥下部横切片上，一组横行的听觉纤维穿过一条传递对侧躯干和四肢精细触觉的上行纤维带。请合写这两个结构的名称。 横越中线的听觉纤维形成斜方体，与之交织的上行纤维带是内侧丘系。 内侧丘系及斜方体
 内侧丘系 10 脑桥横切片中，被盖腹侧有一条横向展开的上行纤维带，传递对侧躯干和四肢的精细触觉。请辨认。 在脑桥内它呈横带状，向上到达丘脑腹后外侧核。
 斜方体 u 脑桥下部横切片中，可见一组听觉通路纤维横行穿过两侧内侧丘系并越过中线。它叫什么？ 横行并与内侧丘系交织的听觉纤维形成斜方体。
 展神经核 p2 脑桥经面神经丘横切片上，在第四脑室底深面，有一运动核被面神经纤维绕过。它叫什么？ 面神经丘深面可见展神经核和绕过它的面神经纤维。 外展神经核
@@ -188,6 +190,14 @@ const raw=`
 `;
 const groups={},bank=[],by={},units=['心血管系统','感受器','周围神经系统','中枢神经系统'],steps=['初学','复习','自测'];
 const combined={'三尖瓣':'三尖瓣各瓣叶','孤束核':'孤束及核','孤束':'孤束及核','内侧丘系':'内侧丘系及斜方体','斜方体':'内侧丘系及斜方体','豆状核':'豆状核各部','壳':'豆状核各部','内侧苍白球':'豆状核各部','外侧苍白球':'豆状核各部'};
+// 保留旧题释义，供已提交试卷按原题复盘。
+const pairs={
+ '斜方体及内侧丘系':['斜方体','内侧丘系'],
+ '三叉神经脊束及核':['三叉神经脊束','三叉神经脊束核']
+};
+const merged=new Map(Object.entries(pairs).flatMap(([key,parts])=>parts.map(p=>[p,key])));
+const activeName=name=>merged.get(name)||name;
+const pairDistractors=['薄束核及楔束核','内弓状纤维及内侧丘系交叉','红核及黑质','舌下神经核及迷走神经背核','三叉神经脑桥核及三叉神经运动核'];
 let section;
 for(const line of raw.trim().split('\n')){
  if(line.startsWith('#')){section=line[1];groups[section]=line.slice(3);continue}
@@ -203,7 +213,7 @@ for(const line of raw.trim().split('\n')){
  let pages=[];
  if(s)pages.push('重点总结第 '+(g==='t'?(name==='颞横回'||name==='中央旁小叶'?'1':name==='海马旁回'?'1–2':'2'):'1')+' 页');
  if(past)pages.push('往年频谱第 '+(unit<2?1:unit===2||g==='s'?2:g==='m'?(['舌下神经核','迷走神经背核'].includes(name)?3:2):g==='t'?4:3)+' 页');
- const x={name,q,ex,g,unit,s,weight,src,freq,refs:pages.join('、'),alts:[name,...alt.split(',').filter(Boolean)]};bank.push(x);by[name]=x;
+ const x={name,q,ex,g,unit,s,weight,src,freq,refs:pages.join('、'),alts:[name,...alt.split(',').filter(Boolean)]};if(!merged.has(name))bank.push(x);by[name]=x;
 }
 function randomItem(arr,w=()=>1){
  const weights=arr.map(w);let k=Math.random()*weights.reduce((a,b)=>a+b,0);
@@ -211,7 +221,8 @@ function randomItem(arr,w=()=>1){
 }
 function shuffle(arr){let a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function options(x){
- const pool=bank.filter(y=>y!==x&&y.unit===x.unit&&!x.q.includes(y.name));
+ if(pairs[x.name])return shuffle([x.name,...shuffle(pairDistractors).slice(0,3)]);
+ const pool=bank.filter(y=>!pairs[y.name]&&y!==x&&y.unit===x.unit&&!x.q.includes(y.name));
  const picked=[x.name];
  for(let k=0;k<3;k++){
  const z=randomItem(pool.filter(y=>!picked.includes(y.name)),y=>{
@@ -225,6 +236,7 @@ function options(x){
  return shuffle(picked)
 }
 function draw(prev=[],wrong=[]){
+ prev=prev.map(activeName);wrong=wrong.map(activeName);
  const selected=[];
  function pick(g,filter=()=>true){
  const choices=bank.filter(x=>g.includes(x.g)&&!selected.includes(x)&&filter(x));
@@ -239,7 +251,16 @@ function draw(prev=[],wrong=[]){
 }
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·。.,，、\-]/g,'');
-const correct=item=>item.override||by[item.key].alts.some(a=>normalize(a)===normalize(item.ans));
+function correct(item){
+ if(item.override)return true;
+ const parts=pairs[item.key];
+ if(!parts)return by[item.key].alts.some(a=>normalize(a)===normalize(item.ans));
+ const clean=s=>normalize(s).replace(/[及与和并、+&／/;；]/g,'');
+ const answer=clean(item.ans);
+ const variants=[...by[item.key].alts,parts[1]+parts[0]];
+ if(item.key==='三叉神经脊束及核')variants.push('三叉神经脊束核及脊束');
+ return variants.some(a=>clean(a)===answer);
+}
 const filled=item=>!!item.ans.trim();
 const count=paper=>paper.items.filter(correct).length;
 const pad=n=>String(n).padStart(2,'0');
@@ -251,6 +272,24 @@ function load(k,fallback){try{return JSON.parse(localStorage.getItem(key+k))??fa
 function save(k,v){try{localStorage.setItem(key+k,JSON.stringify(v))}catch{$('#error').hidden=false}}
 const fresh=(mode='单选',prev=[],wrong=[])=>({mode,items:draw(prev,wrong),i:0,elapsed:0,submitted:0});
 let test=load('test',null)||fresh(),checks=load('checks',{}),historyList=load('history',[]);
+// 合并每轮最近的打卡日期，保留旧键；用户取消勾选后不重复迁移。
+for(const [name,parts] of Object.entries(pairs)){
+ if(checks[name])continue;
+ checks[name]={};
+ steps.forEach((_,k)=>{
+  const dates=parts.map(p=>checks[p]?.[k]).filter(Boolean).sort();
+  if(dates.length)checks[name][k]=dates.at(-1);
+ });
+}
+save('checks',checks);
+// 已答旧题继续按原题判分，未答题和干扰项更新为新版。
+if(!test.submitted)for(const item of test.items){
+ if(filled(item))continue;
+ if(merged.has(item.key)||item.opts.some(o=>merged.has(o))){
+  item.key=activeName(item.key);
+  item.opts=options(by[item.key]);
+ }
+}
 let view=location.hash==='#study'?'study':'exam',filter='all',search='',unit='all',source='all',onlyWrong=false;
 let since=Date.now();
 function tick(){
@@ -284,7 +323,7 @@ function exam(){
  <div class="grid"><section class="panel paper"><div class="split"><div class="meta"><span><b>${pad(i+1)}</b> / 15</span><span class="tag">${groups[x.g]}</span></div>
  <button class="mark ${item.flag?'marked':''}" data-act="flag" aria-pressed="${item.flag}"><i class="flag"></i>${item.flag?'已标记':'标记本题'}</button></div>
  <h2 class="q" id="question">${x.q}</h2>
- ${choice?'<div class="answers" role="group" aria-labelledby="question">'+item.opts.map((o,k)=>'<button data-act="pick" data-val="'+k+'" class="pick" aria-pressed="'+(item.ans===o)+'"><span>'+'ABCD'[k]+'</span>'+o+'</button>').join('')+'</div>':'<label for="reply" class="muted">结构名称</label><input id="reply" class="field wide" autocomplete="off" maxlength="64" value="'+esc(item.ans)+'" placeholder="请输入结构名称"><p class="muted hint">可填写常用别名，交卷后可复核判分。</p>'}
+ ${choice?'<div class="answers" role="group" aria-labelledby="question">'+item.opts.map((o,k)=>'<button data-act="pick" data-val="'+k+'" class="pick" aria-pressed="'+(item.ans===o)+'"><span>'+'ABCD'[k]+'</span>'+o+'</button>').join('')+'</div>':'<label for="reply" class="muted">结构名称</label><input id="reply" class="field wide" autocomplete="off" maxlength="64" value="'+esc(item.ans)+'" placeholder="请输入结构名称"><p class="muted hint">'+(pairs[item.key]?'请写全两部分，用“及”或顿号连接，顺序不限。':'可填写常用别名，交卷后可复核判分。')+'</p>'}
  <div class="split actions"><button data-act="prev" ${i?'':'disabled'}>上一题</button><small>${choice?'按 A–D 选择，方向键切题':'按回车键继续'}</small><button class="black" data-act="next">${i===14?'检查并交卷':'下一题'}</button></div></section>
  <aside class="panel side"><div class="clock split"><span class="muted">本次用时</span><span class="digit" id="clock">${time(test.elapsed)}</span></div><div id="sheet">${sheet()}</div>
  <div class="legend"><i class="sq done"></i>已答<i class="sq"></i>未答<i class="pinicon"></i>已标记</div><button class="black wide submit" data-act="submit">提交试卷</button>
@@ -329,7 +368,7 @@ function result(){
  ${test.items.map((r,i)=>onlyWrong&&correct(r)?'':detail(r,i,test.mode==='默写')).join('')||'<p class="empty">本次全部答对。</p>'}</div>`
 }
 function misses(){
- const seen=new Map();for(const p of historyList)for(const r of p.items)if(!seen.has(r.key))seen.set(r.key,r);
+ const seen=new Map();for(const p of historyList)for(const r of p.items)if(!seen.has(activeName(r.key)))seen.set(activeName(r.key),r);
  return [...seen.values()].filter(r=>!correct(r))
 }
 function submit(){
@@ -340,7 +379,7 @@ function info(){
  modal('题库说明',`<p>共 ${bank.length} 个文字辨认考点。范围取自《期末标本考试往年频谱》（22 级之前）和《实习考试重点总结》。排除资料中明确不考的内容。</p>
  <p>每套 15 题。心脏、上半身动脉、下半身动脉各 1 题，静脉随机 0～1 题。视器 1 题，脊神经上、下半身各 1 题，头颈部神经 1 题。脊髓 1 题，脑干 2～3 题，小脑深核、间脑各 1 题，其余 2 题考查端脑、脑膜等结构。</p>
  <p>同类考点按往年记录次数和课堂重点加权。未标次数的考点保留基础权重。每套题内答案不重复，换卷时降低上一套考点的权重。</p>
- <p>单选和默写共用题库。默写支持部分同义名，交卷后可自行复核。复习打卡独立记录，考试不会自动打卡。</p>
+ <p>斜方体及内侧丘系、三叉神经脊束及核各按一题和一个打卡项统计。单选和默写共用题库。默写支持部分同义名，交卷后可自行复核。复习打卡独立记录，考试不会自动打卡。</p>
  <p class="muted">部分定位线索核对参考　<a href="https://www.neuroanatomy.ca/syllabi/Brainstem_2026.pdf" target="_blank" rel="noopener">脑干</a>、<a href="https://www.ncbi.nlm.nih.gov/books/NBK10950/" target="_blank" rel="noopener">丘脑</a>、<a href="https://www.ncbi.nlm.nih.gov/books/NBK545251/" target="_blank" rel="noopener">小脑</a></p>`)
 }
 function choose(k){
