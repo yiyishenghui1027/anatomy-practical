@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>期末标本模拟考 · 系统解剖学</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f6f5;--ink:#171717;--muted:#626262;--line:#dededb;--soft:#f2f2f0;--serif:"Times New Roman","Songti SC",SimSun,"Noto Serif CJK SC",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}.clue{padding:0;border:0;white-space:normal;text-align:left}.clue:hover{text-decoration:underline;text-underline-offset:4px}input[type=search]::-webkit-search-cancel-button{filter:grayscale(1)}body{margin:0;color:var(--ink);font:16px/1.6 var(--sans);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font-family:var(--serif)}h1{font-size:clamp(28px,3vw,38px);line-height:1.3;letter-spacing:1px}h2{font-size:22px}p{line-height:1.8}
+button,input,select{color:inherit;font:inherit;min-width:0}button,select,input{border:1px solid var(--line);border-radius:9px;background:white;padding:10px 17px;transition:background .15s,border-color .15s}button,select{cursor:pointer;font-size:14px;font-weight:500;white-space:nowrap;touch-action:manipulation}button:disabled{opacity:.38;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid;outline-offset:3px}
+@media(hover:hover){button:enabled:hover{border-color:#444;background:#f1f1ef}.black:enabled:hover,.chosen:enabled:hover{background:#333;color:white}}
+.black,.chosen{background:var(--ink);color:white;border-color:var(--ink)}.black{font-weight:600}
+.wrap{width:min(1112px,92%);margin:0 auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap,nav,.brand,.row,.split,.controls,.seg,.meta,.pick,.legend,.tabs{display:flex;align-items:center;gap:12px}.split{justify-content:space-between}
+header .wrap{height:76px;gap:56px}.brand{font:bold 22px var(--serif);letter-spacing:1px;white-space:nowrap}.stamp{display:grid;place-items:center;color:white;background:#111;font:700 24px/1 var(--serif);border-radius:8px;width:39px;height:39px}
+nav{height:100%;gap:32px}nav button,.link{background:none;border:0;padding:0;color:var(--muted);border-radius:0}
+nav button{height:100%;position:relative;font-size:16px}nav .active{color:black;font-weight:650}nav .active:after{content:"";height:3px;background:black;position:absolute;inset:auto 0 -1px}
+nav button:enabled:hover,.link:enabled:hover{background:none;color:#000}
+header .link{margin-left:auto}
+main{padding:38px 0 28px}.hero{margin-bottom:25px;flex-wrap:wrap}.sub,.muted,small{color:var(--muted);font-size:14px}.sub{margin-top:6px}
+.seg{gap:3px;background:#e9e9e7;border:1px solid #e5e5e3;border-radius:11px;padding:3px}.seg button{padding:6px 17px;border:1px solid transparent;background:none;color:#555;border-radius:8px}.seg button.on{background:white;color:black;border-color:#ddd;box-shadow:0 1px 2px #0000000a;font-weight:bold}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:24px;align-items:start}
+.panel{background:#fff;border-radius:17px;border:1px solid var(--line);box-shadow:0 2px 3px #00000004;overflow:hidden}
+.paper{padding:29px 34px 25px;display:flex;flex-direction:column;min-height:546px}
+.meta{font-size:14px;color:var(--muted);gap:14px}.meta b{font:600 20px var(--serif);color:#111}.tag{font-size:13px;border-radius:5px;background:var(--soft);color:#4a4a48;padding:3px 10px;display:inline-block}
+.mark{border:none;background:none;padding:6px;font-size:14px;color:#555;display:flex;align-items:center;gap:7px}.flag{display:inline-block;border:1.6px solid currentColor;height:15px;width:12px;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);position:relative}.flag:after{position:absolute;content:"";height:8px;width:8px;transform:rotate(45deg);border:1.6px solid;left:0;bottom:-8px}.marked .flag{background:#111}.marked{color:black}
+.q{margin:22px 0 23px;font-size:clamp(21px,2vw,25px);line-height:1.65;text-wrap:pretty}
+.answers{display:grid;gap:11px;margin-bottom:27px}.pick{font-size:18px;text-align:left;white-space:normal;gap:17px;border-radius:11px;padding:12px 17px;min-height:59px;font-family:var(--serif)}.pick span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid #d9d9d6;color:#555;font:16px "Times New Roman",serif}.pick[aria-pressed=true]{background:#f4f4f2;border:1px solid black;box-shadow:inset 0 0 0 .5px black;font-weight:bold}.pick[aria-pressed=true] span{background:#111;color:white;border-color:#111}.pick[aria-pressed=true]:after{content:"✓";margin-left:auto}
+.actions{margin-top:auto;border-top:1px solid #e9e9e8;padding-top:21px}.actions button{min-width:106px}.actions small{font-size:13px}
+.side{padding:23px 24px}.clock{padding-bottom:21px;border-bottom:1px solid var(--line);margin-bottom:21px}.digit{font:500 31px/1.2 "Times New Roman",serif;font-variant-numeric:tabular-nums;letter-spacing:1px}.side h2{font-size:20px}.track{margin:13px 0 19px;border-radius:8px;height:5px;background:#eee;overflow:hidden}.track i{display:block;height:100%;background:#171717}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.map button{padding:0;aspect-ratio:1;border-radius:8px;position:relative;font:16px var(--sans)}.map .here{border-color:black;box-shadow:inset 0 0 0 1px black}.map .here.chosen{outline:1px solid black;outline-offset:2px}.map .pin:after,.pinicon{content:"";height:7px;width:7px;display:inline-block;transform:rotate(45deg);background:currentColor}.map .pin:after{position:absolute;right:5px;top:5px}
+.legend{font-size:13px;gap:7px;color:#595959;justify-content:center;margin:19px 0 24px}.legend i{margin-left:9px}.legend i:first-child{margin:0}.sq{display:inline-block;border:1px solid #bbb;width:12px;height:12px;border-radius:3px}.sq.done{background:#191919;border-color:#191919}
+.wide{width:100%}.submit{font-size:16px;padding:11px}.tools{margin-top:17px;justify-content:space-around;gap:0}.tools button{flex:1;padding:6px 2px}.tools button+button{border-left:1px solid var(--line)}.foot{font-size:13px;color:#727272;margin:21px auto;text-align:center}
+.dialog{padding:28px;border:0;border-radius:16px;max-width:min(92vw,565px);width:100%;max-height:84dvh;color:var(--ink)}.dialog::backdrop{background:#0006}.dialog .body{margin:16px 0 5px}.dialog .body p{font-size:15px;margin:10px 0}.close{padding:1px 9px;font-size:20px;border:0}.dialog .end{margin-top:25px;justify-content:flex-end}
+.review{padding:25px 30px}.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-bottom:8px}.totals>div{min-width:0}.totals .track{height:6px}.totals b{font:600 25px var(--serif)}.totals span{font-size:14px}
+.search{display:flex;gap:10px;margin:8px 0 24px;flex-wrap:wrap}.search input{flex:1 1 170px;width:100%;font-size:16px}.search select{padding:10px;max-width:100%}.topic{display:grid;grid-template-columns:1fr repeat(3,95px);align-items:center;text-align:center;min-height:60px;border-top:1px solid #eee}.topic>div:first-child{text-align:left}.topic b{font:600 18px var(--serif)}.topic small{display:block;font-size:12px;margin-top:3px}
+.grp{background:#f5f5f4;min-height:43px;color:#444;font-size:14px;padding-left:12px;border:0;margin-top:15px}.tick{justify-self:center;padding:6px 0;width:60px;color:#777;line-height:1.4;border:0;background:none}.tick span{display:block;margin:auto;border:1px solid #aaa;width:23px;height:23px;border-radius:6px;font-size:15px}.tick[aria-pressed=true] span{color:white;background:#181818;border-color:#181818}.tick small{margin:2px 0 0}
+.big{font:600 43px var(--serif)}.result{margin-top:22px}.result summary{cursor:pointer;padding:17px 2px;display:flex;gap:14px;align-items:center;font-family:var(--serif);font-size:18px;font-weight:bold}.result summary::-webkit-details-marker{display:none}.result summary:after{content:"+";margin-left:auto}.result[open] summary:after{content:"−"}.result{border-top:1px solid var(--line);margin:0}.result p{margin:0 0 9px}.result .tag{font:13px var(--sans);padding:6px 10px;white-space:nowrap}.tag.missed{background:#222;color:white}.result .ex{background:#f5f5f4;padding:15px;border-radius:10px;margin-bottom:19px}.result .ex p:last-child{margin:0}.result .link{text-decoration:underline;margin:0 0 16px}.hist{padding:14px 0;border-bottom:1px solid #eee}.empty{padding:32px 0;text-align:center}.field{margin:12px 0;font:20px var(--serif);padding:16px}.hint{line-height:1.7}.warn{font-size:14px;text-align:center;padding:6px;background:#222;color:#fff}
+@media(max-width:890px){.grid{grid-template-columns:minmax(0,1fr) 271px;gap:14px}.side{padding:20px 17px}.map{gap:7px}.paper,.review{padding:22px}.actions small{display:none}header .wrap{gap:32px}.topic{grid-template-columns:1fr repeat(3,75px)}}
+@media(max-width:720px){header .wrap{height:60px;gap:0;justify-content:space-between}.brand{font-size:17px;gap:7px;letter-spacing:0}.stamp{display:none}nav{gap:19px}nav button{font-size:14px}header .link{font-size:13px;margin:0}main{padding:22px 0 10px}.hero{gap:14px;margin-bottom:16px}.sub{font-size:13px}.seg button{padding:4px 12px}.controls{justify-content:space-between;width:100%}.grid{grid-template-columns:1fr}.paper{min-height:0;padding:17px}.q{font-size:20px;line-height:1.55;margin:14px 0 17px}.pick{min-height:50px;font-size:17px;padding:9px 13px}.pick span{width:26px;height:26px;font-size:15px}.answers{gap:9px;margin-bottom:17px}.actions{padding-top:15px}.actions button{padding:8px 13px;min-width:95px}.side{padding:18px}.clock{float:right;padding:0;border:0;margin:0;gap:5px}.digit{font-size:21px}.side h2{font-size:18px}.side .split:not(.clock){justify-content:start}.map{gap:9px;grid-template-columns:repeat(5,1fr)}.map button{aspect-ratio:auto;height:40px}.track{margin:12px 0 15px}.legend{margin:16px 0}.review{padding:15px}.totals{gap:12px}.totals .split{display:block}.totals b{font-size:22px}.totals span{font-size:12px}.totals .muted{display:block}.topic{grid-template-columns:1fr repeat(3,48px);min-height:62px}.tick{width:45px}.topic b{font-size:16px}.topic small{font-size:12px;line-height:1.3}.grp{padding-left:6px;font-size:13px;min-height:38px}.search{gap:8px;margin:0 0 15px}.search input{flex:1 1 100%}.search select{padding:9px 3px;flex:1;width:40%}.dialog{padding:20px}.result summary{font-size:16px;gap:9px}.big{font-size:34px}.meta{gap:9px}.mark{font-size:13px}.tabs{flex-wrap:wrap}.foot{margin:14px auto}}
+@media(max-width:370px){header .link{font-size:12px}.brand{font-size:15px}nav{gap:12px}.side .muted{font-size:12px}}
+</style>
+<header><div class="wrap"><div class="brand"><span class="stamp" aria-hidden="true">解</span>系统解剖学</div><nav><button data-act="exam">模拟测试</button><button data-act="study">复习打卡</button></nav><button class="link" data-act="about">题库说明</button></div></header>
+<div id="error" class="warn" hidden>浏览器存储不可用，本次进度仅在当前页面保留。</div>
+<main class="wrap" id="app"></main>
+<dialog class="dialog" id="dlg"></dialog>
+<script>
+'use strict';
+const raw=`
+#h 心脏
+前室间支 14 心脏胸肋面，一支血管沿前室间沟走向心尖。它是左冠状动脉的哪一支？ 前室间支又称前降支，沿前室间沟下行。 前降支,左冠状动脉前室间支,左冠状动脉前降支
+后室间支 p 心脏膈面，一条动脉沿后室间沟走向心尖。请辨认这条动脉。 对照心脏两面，先分清前、后室间沟。 后降支
+左冠状动脉 2 从主动脉左窦发出，短干经过肺动脉干和左心耳之间，再分出前室间支和旋支。这是哪条动脉？ 前室间支和旋支的共同主干是辨认关键。 左冠,左冠脉,左冠状动脉主干
+右冠状动脉 - 从主动脉右窦发出，经右心耳和肺动脉干之间，沿冠状沟向右走行。请写出这条动脉的名称。 沿右侧冠状沟追踪至起始处，可见它起自主动脉右窦。 右冠,右冠脉
+旋支 - 左冠状动脉分叉后，其中一支沿冠状沟绕心左缘转至心的后面。这是哪一支？ 前室间支走向心尖，旋支沿冠状沟绕向后方。 左旋支,回旋支,左冠状动脉旋支
+室上嵴 5 剖开右心室，可见一条肌性隆起，位于右房室口和肺动脉口之间，分隔流入道和流出道。它叫什么？ 室上嵴分隔两个通道，隔缘肉柱则横跨心室腔。
+隔缘肉柱 - 右心室内有一条粗大的肌束，从室间隔伸至前乳头肌根部。请辨认这条肌束。 从室间隔横跨至前乳头肌根部是主要特征。 节制索,节制带
+三尖瓣 9 右心室标本中，右房室口周围可见前、后、隔侧三个瓣叶。这组瓣膜叫什么？ 右房室口有三个瓣叶，左房室口有两个。 右房室瓣
+二尖瓣 u 左心室流入道入口可见前、后两个瓣叶。请写出这组瓣膜的名称。 左房室口的瓣膜由前瓣和后瓣组成。 左房室瓣,僧帽瓣
+左心耳 - 在肺动脉干根部左侧，可见从左心房向前伸出的狭长、边缘有切迹的部分。请辨认。 先追踪它与左心房的连续关系，再判断侧别。
+右心耳 - 心脏前面，右心房向前上方突出，部分遮盖升主动脉根部。这个突起叫什么？ 右心耳与右心房相连，靠近升主动脉根部。
+三尖瓣隔侧瓣 p 右房室口的三个瓣叶中，附着于室间隔一侧、位置最靠内的是哪一瓣叶？ 以室间隔为定位标志，写出瓣膜和瓣叶的全称。 三尖瓣隔瓣,三尖瓣隔尖,隔侧瓣,隔瓣,隔尖
+三尖瓣前瓣 p 在右房室口，紧邻右心室前壁、通常面积最大的瓣叶叫什么？ 在右房室口先辨认室间隔，再根据前壁确定前瓣。 三尖瓣前尖,前瓣,前尖
+三尖瓣后瓣 p 右房室口处，靠近右心室膈面、附着于房室环后下部的是哪个瓣叶？ 根据膈面和后下方的位置识别后瓣。 三尖瓣后尖,后瓣,后尖
+二尖瓣前尖 p 左房室口处，较大的瓣叶与主动脉根部之间有纤维连续，邻近左心室流出道。这是哪一瓣叶？ 靠近主动脉口的是前尖。 二尖瓣前瓣,前尖,前瓣,二尖瓣前叶
+二尖瓣后尖 p 左房室口处，沿左心室后壁附着、常可见切迹分隔出数个小扇区的瓣叶叫什么？ 与靠近主动脉口的前尖相对，后尖沿后侧的瓣环附着。 二尖瓣后瓣,后尖,后瓣,二尖瓣后叶
+#u 上半身动脉
+甲状腺上动脉 11 在颈外动脉起始处附近，一支动脉向前下方行至甲状腺侧叶上极。它叫什么？ 观察分支的终点，明确它进入腺体的上极。
+面动脉 3 颈外动脉的一条分支在咬肌前缘绕过下颌骨下缘，随后迂曲上行至内眦附近。请辨认。 绕过下颌骨下缘后进入面部，是它与舌动脉的区别。
+舌动脉 - 在舌骨大角附近，一支颈外动脉的分支经舌骨舌肌深面进入舌内。它叫什么？ 可沿舌骨舌肌深面追踪至舌内。
+颞浅动脉 - 颈外动脉的两条终支中，哪一条在耳屏前方跨过颧弓根部，走向头皮？ 耳前向上走的是颞浅动脉，转向下颌颈深面的是上颌动脉。
+上颌动脉 - 颈外动脉的一条终支转向下颌颈深面，向前进入颞下窝。请写出名称。 根据走行深浅和方向，可与耳前上行的颞浅动脉鉴别。
+掌浅弓 2 解剖手掌，翻起掌腱膜后，在指屈肌腱浅面见一条弓形动脉。它叫什么？ 以指屈肌腱为参照，浅面的动脉弓是掌浅弓。 掌浅动脉弓
+掌深弓 - 手掌标本中，位于指屈肌腱深面、靠近掌骨底的动脉弓叫什么？ 掌深弓位置较深，通常也比掌浅弓更靠近腕部。 掌深动脉弓
+头臂干 p2 从主动脉弓向右上方发出的第一条大分支，在右胸锁关节后方分为两支。请辨认。 典型主动脉弓三大分支中，第一支为头臂干。 无名动脉,头臂动脉干
+左锁骨下动脉 p 在典型主动脉弓标本上，第三条大分支向左侧颈根部走行并越过第一肋。它叫什么？ 从近端依次计数，第三支直接走向左上肢。
+#l 下半身动脉
+腹腔干 - 腹主动脉刚穿过膈后，其前壁发出一条短粗的动脉干，很快分出通往胃、肝和脾的分支。请辨认。 短干和很快分叉的外形是主要标志。 腹腔动脉干
+肠系膜上动脉 - 在腹腔干下方，一条动脉起自腹主动脉前壁，经胰颈后方进入小肠系膜。供应阑尾的动脉可向上追溯至这条主干。它叫什么？ 题目要求辨认腹主动脉直接发出的主干。
+股动脉 - 一条动脉从腹股沟韧带深面进入大腿，在股三角内位于同名静脉外侧。请写出它在大腿的名称。 髂外动脉经过腹股沟韧带深面后续为股动脉。
+腹壁下动脉 - 在腹股沟韧带的上方，一条动脉从髂外动脉发出，向内上方走至腹直肌后面。它叫什么？ 注意分支点在髂外动脉移行为股动脉之前。
+胫前动脉 7 小腿标本上，一条动脉穿过骨间膜近端进入前群肌之间，继续下行为足背动脉。请辨认。 穿骨间膜至小腿前方，远端续为足背动脉。
+胫后动脉 6 小腿后部，一条动脉与胫神经伴行，经内踝后方进入足底。它叫什么？ 内踝后方是追踪这条动脉的可靠位置。
+腓动脉 p 小腿后群深层，一条动脉通常从胫后动脉发出，沿腓骨内侧下行。请辨认。 沿腓骨追踪这条分支，注意它与胫后动脉主干的区别。
+闭孔动脉 p3 在骨盆侧壁，一条动脉与同名神经伴行，通过闭膜管进入大腿内侧。请辨认。 通过闭膜管进入大腿内侧是辨认关键。
+#v 静脉
+头静脉 16 从手背静脉网桡侧起，沿前臂外侧上行，最后沿三角肌与胸大肌之间的沟进入深部。这是哪条浅静脉？ 桡侧起始和三角胸肌间沟是两个定位点。
+贵要静脉 - 上肢的一条浅静脉起自手背静脉网尺侧，经前臂内侧上行，在臂中部附近穿入深筋膜。请辨认。 头静脉走外侧，贵要静脉走内侧。
+大隐静脉 7 下肢浅静脉经内踝前方上行，沿小腿和大腿内侧走行，最后汇入股静脉。请辨认。 内踝前方对应大隐静脉，外踝后方对应小隐静脉。
+小隐静脉 - 下肢浅静脉绕外踝后方，沿小腿后面上行，通常在腘窝内汇入腘静脉。它叫什么？ 从外踝后方向腘窝追踪即可辨认。
+肝门静脉 - 胰颈后方可见由脾静脉和肠系膜上静脉汇合形成的粗大静脉，向上走入肝门。它叫什么？ 在肝十二指肠韧带内，它位于管道组合的后方。 门静脉,肝门静脉主干
+颈外静脉 - 在颈部浅层，有一条静脉斜跨胸锁乳突肌表面，在锁骨上方穿入深筋膜。请辨认。 斜跨胸锁乳突肌浅面是主要标志。
+奇静脉 p6 后纵隔中有一条静脉沿胸椎体右侧上行，在右肺根上方形成弓后注入上腔静脉。它叫什么？ 沿右肺根上方的静脉弓向下追踪即可找到主干。
+#e 视器
+上斜肌 14 眶内有一条肌肉沿内上壁向前走，其肌腱穿过滑车后折向后外方。请写出肌名。 眼外肌中，肌腱经过滑车的是上斜肌。 眼上斜肌
+下斜肌 u 眶底前内侧起始的一条眼外肌，从眼球下方向后外方走行。请辨认。 它起于眶底前部，可与从眶尖向前走的直肌区分。 眼下斜肌
+上直肌 4 从眶尖向前追踪，在上睑提肌与眼球之间可见一条止于眼球上方巩膜的直肌。它叫什么？ 上睑提肌止于上睑，上直肌止于眼球。 眼上直肌
+下直肌 - 一条肌肉从眶尖的总腱环向前，贴近眼球下方，止于下方巩膜。请辨认。 观察起点，来自眶尖的是直肌，来自眶底前部的是下斜肌。 眼下直肌
+内直肌 u 从总腱环发出、沿眼球鼻侧向前，收缩时使眼球内收的肌肉叫什么？ 靠近鼻侧并使眼球内收。 眼内直肌
+外直肌 3 眶外侧壁与眼球之间有一条由展神经支配、使眼球外展的肌肉。它叫什么？ 眼球颞侧、眼球外展是定位线索。 眼外直肌
+上睑提肌 p3 位于上直肌上方，向前延续成腱膜并止于上睑的肌肉叫什么？ 追踪到上睑可将它与上直肌区分。 提上睑肌
+#a 脊神经上半身
+臂丛 - 颈根部可见由第5至第8颈神经前支和第1胸神经前支大部分组成的神经网络，经斜角肌间隙进入腋部。请辨认。 先找出进入腋部的神经网络，再沿其分支向远端追踪。 臂神经丛
+肌皮神经 p6 腋部追踪臂丛分支，见一支穿过喙肱肌，随后行于肱二头肌与肱肌之间。它叫什么？ 穿喙肱肌是这一分支的典型走行。
+正中神经 p7 在腋动脉前方，可见内、外侧两根汇合成一条神经，向远端可追踪至腕管。请辨认。 两根汇合后沿臂下行，远端经腕管入手。
+桡神经 p 一条臂丛分支沿肱骨后面的沟绕向外侧，在肘关节附近分为浅、深两支。它叫什么？ 贴近肱骨干后面绕行是识别关键。
+膈神经 p0 在颈部，哪条神经沿前斜角肌前面下降，随后经肺根前方到达膈？ 沿前斜角肌表面向下追踪，终点为膈。
+#b 脊神经下半身
+闭孔神经 15 腰大肌内侧缘出现一条神经，沿骨盆侧壁走行，经闭膜管到达大腿内收肌群。请辨认。 腰大肌内侧缘和闭膜管是两个定位点。
+股神经 - 腰大肌外侧缘出现一条粗大神经，经腹股沟韧带深面进入股三角，位于股动脉外侧。请辨认。 在股三角内，先找到股动脉，再向外侧寻找这条神经。
+阴部神经 - 骶丛的一条分支从梨状肌下方出盆，绕过坐骨棘附近，再经坐骨小孔进入会阴。它叫什么？ 先出坐骨大孔，再入坐骨小孔，是特征性的迂回走行。
+胫神经 2 腘窝中央较浅层的一条粗大神经，继续在小腿后群下行，经内踝后方进入足底。请辨认。 追踪至内踝后方，可见它与胫后动脉伴行。
+腓总神经 p2 腘窝外侧的一条神经紧贴股二头肌腱，绕腓骨颈后分成浅、深两支。它叫什么？ 在腓骨颈处找两支分开的地方，近端主干即为腓总神经。
+腓浅神经 - 腓总神经的一条分支沿小腿外侧群下行，在小腿下段穿出深筋膜，分布至足背大部分皮肤。请辨认。 外侧群下行、远端转为浅层是两个线索。
+腓深神经 2 腓总神经的一条分支进入小腿前群，与胫前动脉伴行，远端到达第一、二趾之间。请辨认。 在前群肌之间沿胫前动脉寻找。
+#n 头颈部神经
+舌神经 9 下颌支内侧可见两条向下走行的神经，其中一条位于下牙槽神经前方，进入口底并绕过下颌下腺导管。它叫什么？ 该神经经口底走向舌，传导舌前部的一般感觉。
+下牙槽神经 3 在下颌支内面，有一条神经与血管一起经下颌孔进入下颌管。它叫什么？ 进入下颌孔的走行可将它与舌神经区分。 下齿槽神经
+舌下神经 10 在下颌下区，沿舌骨舌肌浅面向前走行，位于舌神经下方，主要支配舌肌运动的是哪条脑神经？ 在口底对照位置，舌神经偏上，舌下神经偏下。 第十二对脑神经
+面神经 0 一条脑神经从茎乳孔穿出，在腮腺内分支，呈扇形散向面部表情肌。它叫什么？ 茎乳孔和腮腺内的分支是定位线索。 第七对脑神经
+副神经 p3 颈后三角可见一条神经自胸锁乳突肌后缘出现，斜向后下方进入斜方肌。请辨认。 将胸锁乳突肌和斜方肌联系起来的是副神经。 第十一对脑神经
+喉返神经 p4 左侧一条神经绕过主动脉弓下方，再沿气管与食管之间的沟上行入喉。它叫什么？ 左侧绕主动脉弓，右侧绕锁骨下动脉，之后均向上返行。 左喉返神经
+展神经 p2 脑桥延髓沟靠近正中处有一条脑神经出脑，入眶后支配外直肌。请辨认。 外直肌使眼球外展，由第六对脑神经支配。 外展神经,第六对脑神经
+颈上神经节 2 在上颈部，颈内动脉后方可见颈交感干最上方的梭形膨大。请写出该结构的名称。 位于颈交感干上端，是颈部交感神经节中最大者。 颈交感干上神经节,上颈神经节
+舌咽神经舌支 p 在舌根部，负责舌后1/3一般感觉和味觉的第九对脑神经分支叫什么？ 请写出神经和分支名，注意舌根与舌前部的感觉来源不同。 舌咽神经的舌支
+#s 脊髓
+胶状质 8 脊髓横切片上，灰质后角尖端附近有一片染色较浅、呈半透明胶冻样的区域。请辨认。 先确定后角，再找靠近后角尖的浅染区。 后角胶状质,脊髓胶状质
+侧角 6 胸髓横切片上，前角和后角之间的灰质向外侧形成明显突起。这个突起叫什么？ 胸髓灰质向外侧突出的部分为侧角，其中可见中间外侧核。 灰质侧角,中间外侧核
+薄束 u 颈髓横切片上，后索内紧贴后正中隔、主要传递下半身精细触觉和意识性本体感觉的纤维束叫什么？ 在颈髓后索中，薄束居内，楔束居外。
+楔束 u 颈髓横切片上，后索中位于薄束外侧、传导上半身精细触觉和意识性本体感觉的是哪一束？ 先找后正中隔，再向外依次可见薄束和楔束。
+皮质脊髓侧束 5 脊髓侧索后部可见一束下行运动纤维，大部分纤维已在延髓下端交叉。请写出这条束的名称。 锥体交叉后进入对侧脊髓侧索的纤维形成这条束。 侧皮质脊髓束
+#m 延髓
+薄束核 p 延髓下段横切片上，后正中线两侧有一对灰质团，接收薄束上行的纤维。请辨认。 薄束核居内侧，楔束核居外侧。
+楔束核 p 在延髓下段，薄束核外侧可见接收上半身后索传入纤维的灰质团。它叫什么？ 该核位于薄束核外侧，是楔束的终止处。
+内弓状纤维 p2 延髓切片上，从薄束核、楔束核发出的纤维向腹内侧弯行，绕过中央灰质，即将到达中线。交叉前这段弧形纤维叫什么？ 分清弧形纤维本身与它们在正中交叉的部位。 内侧弓状纤维
+内侧丘系交叉 p6 延髓下段，左右两侧的内弓状纤维在中央管腹侧越过正中线。请写出这个交叉的名称。 交叉后纤维转向上行，组成内侧丘系。 感觉交叉,丘系交叉
+舌下神经核 u 延髓经橄榄中部横切片，第四脑室底下方紧靠正中线，位于迷走神经背核内侧的躯体运动核是什么？ 由正中向外，先见舌下神经核，再见迷走神经背核。
+迷走神经背核 u 延髓经橄榄中部横切片上，位于舌下神经核外侧、孤束核内侧的副交感神经核叫什么？ 在第四脑室底下方寻找这三个核的相对位置。 迷走神经背侧核
+孤束核 10 延髓背外侧可见一小束纵行纤维，包绕这束纤维、接收味觉和内脏感觉传入的灰质核团叫什么？ 孤束是纤维束，孤束核是围绕它的灰质。
+孤束 u 在延髓横切片上，迷走神经背核外侧可见小而近圆形的纵行纤维束，传递味觉和内脏感觉。请写出这束白质的名称。 注意题目要求辨认纤维束，周围灰质才是孤束核。
+三叉神经脊束核 - 延髓外侧区，一条纵行的三叉神经脊束内侧紧邻灰质柱，主要接受面部痛温觉传入。这是什么核？ 在切片上区分外侧的束和内侧的核。
+三叉神经脊束 - 延髓横切片上，背外侧可见一条向上颈髓延伸的纵行纤维束，传递面部痛温觉的初级传入纤维在此下行。这是哪条束？ 脊束在外侧，脊束核在内侧。
+锥体束 u 延髓横切片上，前正中裂两侧的锥体内汇聚着从大脑皮质向脊髓下行的运动纤维。请写出这些纤维束在此处的常用名称。 锥体内的皮质脊髓束在延髓下端大部分交叉。 皮质脊髓束
+#p 脑桥
+内侧丘系 10 脑桥横切片中，被盖腹侧有一条横向展开的上行纤维带，传递对侧躯干和四肢的精细触觉。请辨认。 在脑桥内它呈横带状，向上到达丘脑腹后外侧核。
+斜方体 u 脑桥下部横切片中，可见一组听觉通路纤维横行穿过两侧内侧丘系并越过中线。它叫什么？ 横行并与内侧丘系交织的听觉纤维形成斜方体。
+展神经核 p2 脑桥经面神经丘横切片上，在第四脑室底深面，有一运动核被面神经纤维绕过。它叫什么？ 面神经丘深面可见展神经核和绕过它的面神经纤维。 外展神经核
+三叉神经脑桥核 p7 脑桥经三叉神经根切片上，紧邻三叉神经运动核外侧，接受面部触觉传入的核团叫什么？ 在相同断面上，感觉核偏外，运动核偏内。 三叉神经主感觉核,三叉神经脑桥感觉核,三叉神经感觉主核
+三叉神经运动核 p3 脑桥经三叉神经根切片上，位于三叉神经脑桥核内侧、发出纤维支配咀嚼肌的核团是什么？ 根据它与三叉神经脑桥核的内外关系辨认。
+三叉神经根 p 在脑桥中部的腹外侧，有粗大的感觉根和较细的运动根进出脑桥。两根合称哪条神经的根？ 脑桥中部外侧的粗大根是这个断面的标志。 三叉神经
+#i 中脑
+大脑脚底 7 中脑横切片上，黑质腹侧可见两侧粗大的白质区，大量皮质下行纤维从中经过。它叫什么？ 以黑质为界，腹侧是大脑脚底，背侧是被盖。 大脑脚底部,脚底
+黑质 u 中脑横切片上，大脑脚底与被盖之间有一条弧形的深色灰质带。它叫什么？ 先认出腹侧的大脑脚底，紧贴其背面的深色带即为黑质。
+红核 u 中脑经上丘横切片上，被盖内靠近正中线、黑质背侧有一对较大的圆形核团。请辨认。 上丘平面可见明显的红核，其腹侧为黑质。
+小脑上脚交叉 p6 中脑经下丘横切片上，被盖中央可见来自小脑、向对侧上行的粗大纤维交叉。这一结构叫什么？ 观察下丘平面被盖中央的交叉纤维。 结合臂交叉
+滑车神经核 p4 中脑下丘平面，中脑水管腹侧的运动核发出纤维，交叉后从脑干背面出脑，支配上斜肌。请辨认。 下丘平面、从背面出脑、支配上斜肌共同指向第四对脑神经的运动核。
+动眼神经副核 p2 中脑上丘平面，在动眼神经核背内侧，有一对参与瞳孔缩小反射的副交感核团。它叫什么？ 在上丘平面寻找邻近中脑水管的副交感核。 动眼神经副交感核,EW核,埃-魏核
+#c 小脑
+顶核 5 小脑横切片中，四对深部核团里最靠近正中线、邻近第四脑室顶的是哪一个？ 从内向外依次是顶核、球状核、栓状核、齿状核。 小脑顶核
+球状核 u 小脑深部核团中，位于顶核外侧、栓状核内侧，由数个小灰质团组成的核是什么？ 从正中向外数，球状核排在第二。 小脑球状核
+栓状核 3 小脑切片中，位于球状核外侧、紧靠齿状核门内侧的核团叫什么？ 由外向内先见齿状核，随后是栓状核。 小脑栓状核
+齿状核 4 在小脑半球白质深部，最外侧有一团褶皱明显、形似带缺口的囊状灰质。它叫什么？ 小脑四对深核中，它最大、最靠外，轮廓呈锯齿状。 小脑齿状核
+绒球 p 小脑下面，靠近脑桥小脑角，位于小脑中脚下方并借细柄与小结相连的小叶叫什么？ 注意题干描述的是小脑表面结构。 小脑绒球
+#d 间脑
+腹后内侧核 21 丘脑经腹后核断面上，接收面部感觉传入、位于腹后核群内侧的核团叫什么？ 腹后内侧核接收面部感觉，腹后外侧核接收躯干和四肢的感觉。 VPM,VPM核,丘脑腹后内侧核
+腹后外侧核 5 丘脑腹后核群中，接收内侧丘系传入、与躯干和四肢感觉有关的是哪个核团？ 由内侧丘系传来的躯干和四肢感觉主要到达腹后外侧核。 VPL,VPL核,丘脑腹后外侧核
+底丘脑核 4 间脑切片中，丘脑腹侧、黑质背侧可见一枚扁透镜形的灰质核团。请辨认。 在腹外侧核断面上，以黑质为下方参照寻找底丘脑核。 丘脑底核,丘脑下核,STN
+内侧膝状体 3 在丘脑后下方，能沿下丘臂追踪到的听觉中继结构叫什么？ 下丘臂与内侧膝状体相连，构成听觉通路的一段。
+#t 端脑与脑膜
+尾状核头 11 大脑半球冠状切面上，侧脑室前角外侧壁有一处灰质膨隆，位于内囊前肢内侧。这是什么结构？ 侧脑室前角和内囊前肢之间的膨大部分是尾状核头。 尾状核头部
+豆状核 5 大脑半球水平切面上，内囊外侧有一块楔形灰质，包含壳和苍白球。请写出这一整体的名称。 壳在外侧，苍白球在内侧，二者合称豆状核。
+壳 p 豆状核切面上最外侧一层灰质颜色较深，位于苍白球的外侧。它叫什么？ 题目指豆状核的外侧部分。 壳核,豆状核壳
+内侧苍白球 p 在豆状核切面上，苍白球被白质板分隔成两部分，紧邻内囊的是哪一部分？ 由内囊向外依次是内侧苍白球、外侧苍白球和壳。 苍白球内侧部,苍白球内节,苍白球内侧段
+外侧苍白球 p 在豆状核切面上，位于壳与内侧苍白球之间的部分叫什么？ 以壳为参照，紧邻壳内侧的部分是外侧苍白球。 苍白球外侧部,苍白球外节,苍白球外侧段
+内囊前肢 - 大脑半球水平切面上，位于尾状核头和豆状核之间的白质带叫什么？ 尾状核头和豆状核夹住前肢，丘脑与豆状核夹住后肢。 内囊前支
+内囊膝 8 大脑半球水平切面上，内囊前、后两段白质带在内侧形成转折。请指出这个转折部的名称。 前肢和后肢相接的弯折部称内囊膝。 内囊膝部
+内囊后肢 9 大脑半球水平切面上，位于背侧丘脑和豆状核之间的白质带叫什么？ 内侧邻丘脑的是后肢，内侧邻尾状核头的是前肢。 内囊后支
+海马旁回 2 大脑半球下面，颞叶内侧有一条沿海马沟下方延伸、前端向内弯曲成钩的脑回。请辨认整条脑回。 向内弯曲的前端是辨认海马旁回的标志。
+楔叶 p12 大脑半球内侧面，顶枕沟与距状沟之间有一片楔形皮质。它叫什么？ 以两条沟为界，观察其夹角内的枕叶皮质。
+颞横回 3 分开大脑外侧沟，可见颞叶上面横行的短脑回，初级听觉皮质位于这里。请写出脑回名称。 外侧沟深部的颞叶上面，是辨认颞横回的位置。 赫氏回,Heschl回
+中央旁小叶 - 大脑半球内侧面，中央前回和中央后回绕过半球上缘连成一片，与对侧下肢运动和感觉有关。请辨认。 在半球内侧面寻找中央沟上端前后的皮质。
+大脑中动脉 p10 从颈内动脉发出后向外进入大脑外侧沟，分支广泛分布在半球上外侧面。这是哪条动脉？ 沿外侧沟向深部追踪是辨认关键。 MCA
+大脑镰 4 打开颅腔，可见一片纵向的硬脑膜隔，伸入左右大脑半球之间。请辨认。 纵向分隔大脑两半球的是大脑镰。
+小脑幕 10 颅腔后部，一片近水平的硬脑膜隔位于大脑枕叶与小脑之间。它叫什么？ 这片硬脑膜隔覆盖小脑上面，前缘有切迹。 小脑天幕
+`;
+const groups={},bank=[],by={},units=['心血管系统','感受器','周围神经系统','中枢神经系统'],steps=['初学','复习','自测'];
+const combined={'三尖瓣':'三尖瓣各瓣叶','孤束核':'孤束及核','孤束':'孤束及核','内侧丘系':'内侧丘系及斜方体','斜方体':'内侧丘系及斜方体','豆状核':'豆状核各部','壳':'豆状核各部','内侧苍白球':'豆状核各部','外侧苍白球':'豆状核各部'};
+let section;
+for(const line of raw.trim().split('\n')){
+ if(line.startsWith('#')){section=line[1];groups[section]=line.slice(3);continue}
+ const [name,f,q,ex,alt='']=line.split(' '),g=section,s=!f.startsWith('p'),past=f!='-',n=parseInt(f.replace('p',''))||0;
+ const unit=['hulv','e','abn','smpicdt'].findIndex(x=>x.includes(g));
+ let weight=(s?2.3:1)+Math.sqrt(n);
+ if(['腹腔干','闭孔神经','顶核','底丘脑核','尾状核头','室上嵴','隔缘肉柱','胫前动脉','胫后动脉','臂丛'].includes(name))weight+=2;
+ if(['内直肌','颈外静脉','内囊膝','膈神经'].includes(name))weight*=.55;
+ const joint=combined[name]||(name.startsWith('三尖瓣')?'三尖瓣各瓣叶':'');
+ const times=joint?({'三尖瓣各瓣叶':9,'孤束及核':10,'内侧丘系及斜方体':10,'豆状核各部':5})[joint]:n;
+ let src=[s?'重点总结':'',past?'往年频谱':''].filter(Boolean).join('、');
+ let freq=joint?joint+'合计 '+times+' 次':(n||f.endsWith('0')?'记录 '+n+' 次':'');
+ let pages=[];
+ if(s)pages.push('重点总结第 '+(g==='t'?(name==='颞横回'||name==='中央旁小叶'?'1':name==='海马旁回'?'1–2':'2'):'1')+' 页');
+ if(past)pages.push('往年频谱第 '+(unit<2?1:unit===2||g==='s'?2:g==='m'?(['舌下神经核','迷走神经背核'].includes(name)?3:2):g==='t'?4:3)+' 页');
+ const x={name,q,ex,g,unit,s,weight,src,freq,refs:pages.join('、'),alts:[name,...alt.split(',').filter(Boolean)]};bank.push(x);by[name]=x;
+}
+function randomItem(arr,w=()=>1){
+ const weights=arr.map(w);let k=Math.random()*weights.reduce((a,b)=>a+b,0);
+ return arr.find((x,i)=>(k-=weights[i])<0)||arr.at(-1)
+}
+function shuffle(arr){let a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function options(x){
+ const pool=bank.filter(y=>y!==x&&y.unit===x.unit&&!x.q.includes(y.name));
+ const picked=[x.name];
+ for(let k=0;k<3;k++){
+ const z=randomItem(pool.filter(y=>!picked.includes(y.name)),y=>{
+ if(x.g==='h'&&/瓣/.test(x.name)&&/瓣/.test(y.name))return 120;
+ if(x.g==='h'&&/支|动脉/.test(x.name)&&/支|动脉/.test(y.name))return 120;
+ if(x.g==='t'&&/内囊/.test(x.name)&&/内囊/.test(y.name))return 120;
+ if(x.g===y.g)return 28;
+ return ['hul','ab','mpi'].some(s=>s.includes(x.g)&&s.includes(y.g))?4:.12});
+ picked.push(z.name)
+ }
+ return shuffle(picked)
+}
+function draw(prev=[],wrong=[]){
+ const selected=[];
+ function pick(g,filter=()=>true){
+ const choices=bank.filter(x=>g.includes(x.g)&&!selected.includes(x)&&filter(x));
+ selected.push(randomItem(choices,x=>x.weight*(prev.includes(x.name)?.44:1)*(wrong.includes(x.name)?8:1)))
+ }
+ const vein=wrong.some(a=>by[a].g==='v')||Math.random()<.58;
+ pick('h');pick('u');pick('l');if(vein)pick('v');
+ pick('e');pick('a');pick('b');pick('n');pick('s');
+ for(const g of shuffle(['m','p','i']).slice(0,vein?2:3))pick(g);
+ pick('c',x=>x.name!=='绒球');pick('d');pick('t',x=>/内囊|苍白|壳|豆状|尾状/.test(x.name));pick('tc',x=>(x.g==='t'&&!/内囊|苍白|壳|豆状|尾状/.test(x.name))||x.name==='绒球');
+ return shuffle(selected).map(x=>({key:x.name,opts:options(x),ans:'',flag:false}))
+}
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·。.,，、\-]/g,'');
+const correct=item=>item.override||by[item.key].alts.some(a=>normalize(a)===normalize(item.ans));
+const filled=item=>!!item.ans.trim();
+const count=paper=>paper.items.filter(correct).length;
+const pad=n=>String(n).padStart(2,'0');
+const time=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60);
+const day=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const track=n=>'<div class="track"><i style="width:'+n+'%"></i></div>';
+const key='practical.v1.';
+function load(k,fallback){try{return JSON.parse(localStorage.getItem(key+k))??fallback}catch{return fallback}}
+function save(k,v){try{localStorage.setItem(key+k,JSON.stringify(v))}catch{$('#error').hidden=false}}
+const fresh=(mode='单选',prev=[],wrong=[])=>({mode,items:draw(prev,wrong),i:0,elapsed:0,submitted:0});
+let test=load('test',null)||fresh(),checks=load('checks',{}),historyList=load('history',[]);
+let view=location.hash==='#study'?'study':'exam',filter='all',search='',unit='all',source='all',onlyWrong=false;
+let since=Date.now();
+function tick(){
+ const now=Date.now();if(view==='exam'&&!test.submitted&&!document.hidden&&!dlg.open)test.elapsed+=Math.max(0,now-since);
+ since=now;
+ const node=$('#clock');if(node)node.textContent=time(test.elapsed)
+}
+function persist(){save('test',test)}
+setInterval(tick,500);setInterval(()=>{if(view==='exam'&&!test.submitted&&!document.hidden)persist()},5000);
+window.addEventListener('pagehide',()=>{tick();persist()});document.addEventListener('visibilitychange',()=>{since=Date.now();persist()});
+function modal(title,body,buttons=''){
+ dlg.innerHTML='<div class="split"><h2 id="dtitle">'+title+'</h2><button data-act="close" class="close" aria-label="关闭">×</button></div><div class="body">'+body+'</div>'+(buttons?'<div class="row end"><button data-act="close">取消</button>'+buttons+'</div>':'');
+ dlg.setAttribute('aria-labelledby','dtitle');if(!dlg.open)dlg.showModal();
+}
+function newPaper(mode=test.mode,wrong=[]){
+ test=fresh(mode,test.items.map(i=>i.key),wrong);onlyWrong=false;since=Date.now();persist();render(true)
+}
+function render(top=false){
+ document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.act===view);b.setAttribute('aria-current',view===b.dataset.act?'page':'false')});
+ if(view==='study')study();else if(test.submitted)result();else exam();
+ if(top)window.scrollTo(0,0)
+}
+function sheet(){
+ const n=test.items.filter(filled).length;
+ return '<div class="split"><h2>答题卡</h2><span class="muted">已答 '+n+' / 15</span></div>'+track(n/15*100)+'<div class="map">'+test.items.map((r,i)=>'<button data-act="jump" data-val="'+i+'" class="'+(filled(r)?'chosen ':'')+(test.i===i?'here ':'')+(r.flag?'pin':'')+'" aria-label="第 '+(i+1)+' 题，'+(filled(r)?'已答':'未答')+(r.flag?'，已标记':'')+'" '+(i===test.i?'aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</div>'
+}
+function exam(){
+ const i=test.i,item=test.items[i],x=by[item.key],choice=test.mode==='单选';
+ app.innerHTML=`<div class="split hero"><div><h1>期末标本模拟考</h1><p class="sub">每套 15 题，按往年频次和实习重点抽题</p></div>
+ <div class="controls"><div class="seg">${['单选','默写'].map(m=>'<button data-act="mode" data-val="'+m+'" aria-pressed="'+(test.mode===m)+'" class="'+(test.mode===m?'on':'')+'">'+m+'模式</button>').join('')}</div><button data-act="again">换一套</button></div></div>
+ <div class="grid"><section class="panel paper"><div class="split"><div class="meta"><span><b>${pad(i+1)}</b> / 15</span><span class="tag">${groups[x.g]}</span></div>
+ <button class="mark ${item.flag?'marked':''}" data-act="flag" aria-pressed="${item.flag}"><i class="flag"></i>${item.flag?'已标记':'标记本题'}</button></div>
+ <h2 class="q" id="question">${x.q}</h2>
+ ${choice?'<div class="answers" role="group" aria-labelledby="question">'+item.opts.map((o,k)=>'<button data-act="pick" data-val="'+k+'" class="pick" aria-pressed="'+(item.ans===o)+'"><span>'+'ABCD'[k]+'</span>'+o+'</button>').join('')+'</div>':'<label for="reply" class="muted">结构名称</label><input id="reply" class="field wide" autocomplete="off" maxlength="64" value="'+esc(item.ans)+'" placeholder="请输入结构名称"><p class="muted hint">可填写常用别名，交卷后可复核判分。</p>'}
+ <div class="split actions"><button data-act="prev" ${i?'':'disabled'}>上一题</button><small>${choice?'按 A–D 选择，方向键切题':'按回车键继续'}</small><button class="black" data-act="next">${i===14?'检查并交卷':'下一题'}</button></div></section>
+ <aside class="panel side"><div class="clock split"><span class="muted">本次用时</span><span class="digit" id="clock">${time(test.elapsed)}</span></div><div id="sheet">${sheet()}</div>
+ <div class="legend"><i class="sq done"></i>已答<i class="sq"></i>未答<i class="pinicon"></i>已标记</div><button class="black wide submit" data-act="submit">提交试卷</button>
+ <div class="row tools"><button class="link" data-act="errors">错题本</button><button class="link" data-act="history">考试记录</button></div></aside></div>
+ <p class="foot">进度自动保存在本浏览器，切换到复习打卡时暂停计时。</p>`;
+}
+function study(){
+ app.innerHTML=`<div class="split hero"><div><h1>复习打卡</h1><p class="sub">点名称查看辨认要点，勾选方框记录每轮日期。</p></div><button data-act="export">导出打卡记录</button></div>
+ <section class="panel review"><div class="totals" id="totals"></div><div class="search"><input type="search" id="find" placeholder="搜索结构名称或别名" aria-label="搜索结构" value="${esc(search)}">
+ ${[['unit','全部系统',...units],['source','全部来源','重点总结','仅往年频谱'],['filter','全部进度','未初学','未复习','未自测','已完成三轮']].map(([id,...labels])=>'<select id="'+id+'" aria-label="'+labels[0]+'">'+labels.map((label,i)=>'<option value="'+(i?i-1:'all')+'">'+label+'</option>').join('')+'</select>').join('')}</div><div class="split"><span id="found" class="muted"></span><button class="link" data-act="clearfilter">清除筛选</button></div><div id="list"></div></section>
+ <p class="foot">打卡和考试记录分别保存在当前浏览器。</p>`;
+ $('#unit').value=unit;$('#source').value=source;$('#filter').value=filter;list()
+}
+function list(){
+ const current=bank.filter(x=>(unit==='all'||x.unit===+unit)&&(source==='all'||x.s===(source==='0'))&&[...x.alts,groups[x.g]].some(a=>normalize(a).includes(normalize(search))));
+ const rows=current.filter(x=>filter==='all'||(filter==='3'?steps.every((s,k)=>checks[x.name]?.[k]):!checks[x.name]?.[filter]));
+ $('#totals').innerHTML=steps.map((s,k)=>{const n=current.filter(x=>checks[x.name]?.[k]).length;return '<div><div class="split"><span class="muted">'+s+'</span><span><b>'+n+'</b> / '+current.length+'</span></div>'+track(n/(current.length||1)*100)+'</div>'}).join('');
+ $('#found').textContent='当前显示 '+rows.length+' 项，共 '+bank.length+' 项';
+ let prev='';
+ $('#list').innerHTML=rows.map(x=>{
+ const group=prev!==x.g?'<div class="topic grp"><div>'+groups[x.g]+'</div><span>初学</span><span>复习</span><span>自测</span></div>':'';prev=x.g;
+ return group+'<div class="topic"><div><button class="clue" data-act="clue" data-key="'+x.name+'"><b>'+x.name+'</b></button><small>'+x.src+(x.freq?'　'+x.freq:'')+'</small></div>'+steps.map((s,k)=>{
+ const d=checks[x.name]?.[k];return '<button class="tick" data-act="tick" data-key="'+x.name+'" data-val="'+k+'" aria-pressed="'+!!d+'" aria-label="'+x.name+s+(d?' '+d:'')+'" title="'+(d||s)+'"><span>'+(d?'✓':'')+'</span>'+(d?'<small>'+d.slice(5).replace('-','/')+'</small>':'')+'</button>'
+ }).join('')+'</div>'
+ }).join('')||'<p class="empty muted">当前筛选下没有项目。</p>'
+}
+function exportChecks(){
+ const text=['复习项目,系统,分类,初学,复习,自测',...bank.map(x=>[x.name,units[x.unit],groups[x.g],...steps.map((s,k)=>checks[x.name]?.[k]||'')].join(','))].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/csv;charset=utf-8'}));a.download='复习打卡-'+day(Date.now())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function detail(r,i,editable=false){
+ const x=by[r.key],ok=correct(r);
+ return `<details class="result"><summary><span class="tag ${ok?'':'missed'}">${ok?'正确':filled(r)?'错误':'未答'}</span>${i+1}. ${r.key}${r.flag?'　◆':''}</summary>
+ <p class="serif">${x.q}</p><p>你的答案　${esc(r.ans)||'未作答'}</p><div class="ex"><p><strong>参考答案　${x.name}</strong></p><p>${x.ex}</p><p class="muted">${x.refs}${x.freq?'，'+x.freq:''}</p></div>
+ ${editable&&filled(r)&&(!ok||r.override)?'<button data-act="override" data-val="'+i+'" class="link">'+(r.override?'撤销自行判对':'我的答案同义，改判为正确')+'</button>':''}</details>`
+}
+function result(){
+ const n=count(test);
+ app.innerHTML=`<div class="split hero"><div><h1>本次成绩</h1><p class="sub">${test.mode}模式　用时 ${time(test.elapsed)}　正确率 ${Math.round(n/15*100)}%</p></div>
+ <div class="row"><button data-act="history">考试记录</button><button class="black" data-act="again">再考一套</button></div></div>
+ <div class="panel review"><div class="split"><div><span class="big">${n}</span> / 15 题正确</div><button data-act="errors">错题本</button></div>${track(n/15*100)}<div class="split" style="margin:20px 0"><h2>逐题复盘</h2><button data-act="miss">${onlyWrong?'显示全部':'只看错题（'+(15-n)+'）'}</button></div>
+ ${test.items.map((r,i)=>onlyWrong&&correct(r)?'':detail(r,i,test.mode==='默写')).join('')||'<p class="empty">本次全部答对。</p>'}</div>`
+}
+function misses(){
+ const seen=new Map();for(const p of historyList)for(const r of p.items)if(!seen.has(r.key))seen.set(r.key,r);
+ return [...seen.values()].filter(r=>!correct(r))
+}
+function submit(){
+ const left=test.items.filter(x=>!filled(x)).length,flags=test.items.filter(x=>x.flag).length;
+ modal('确认交卷？','<p>已答 '+(15-left)+' 题，标记 '+flags+' 题。'+(left?'还有 '+left+' 题未答，交卷后计为错误。':'交卷后可查看成绩和解析。')+'</p>',(left?'<button data-act="blank">去补答</button>':'')+'<button class="black" data-act="finish">确认交卷</button>')
+}
+function info(){
+ modal('题库说明',`<p>共 ${bank.length} 个文字辨认考点。范围取自《期末标本考试往年频谱》（22 级之前）和《实习考试重点总结》。排除资料中明确不考的内容。</p>
+ <p>每套 15 题。心脏、上半身动脉、下半身动脉各 1 题，静脉随机 0～1 题。视器 1 题，脊神经上、下半身各 1 题，头颈部神经 1 题。脊髓 1 题，脑干 2～3 题，小脑深核、间脑各 1 题，其余 2 题考查端脑、脑膜等结构。</p>
+ <p>同类考点按往年记录次数和课堂重点加权。未标次数的考点保留基础权重。每套题内答案不重复，换卷时降低上一套考点的权重。</p>
+ <p>单选和默写共用题库。默写支持部分同义名，交卷后可自行复核。复习打卡独立记录，考试不会自动打卡。</p>
+ <p class="muted">部分定位线索核对参考　<a href="https://www.neuroanatomy.ca/syllabi/Brainstem_2026.pdf" target="_blank" rel="noopener">脑干</a>、<a href="https://www.ncbi.nlm.nih.gov/books/NBK10950/" target="_blank" rel="noopener">丘脑</a>、<a href="https://www.ncbi.nlm.nih.gov/books/NBK545251/" target="_blank" rel="noopener">小脑</a></p>`)
+}
+function choose(k){
+ const r=test.items[test.i];r.ans=r.opts[k]===r.ans?'':r.opts[k];
+ document.querySelectorAll('.pick').forEach((b,i)=>b.setAttribute('aria-pressed',r.ans===r.opts[i]));$('#sheet').innerHTML=sheet();persist()
+}
+function jump(i){test.i=Math.max(0,Math.min(14,i));exam();persist();if(window.scrollY>120)document.querySelector('.paper').scrollIntoView({block:'start'})}
+function navigate(){tick();persist();view=location.hash==='#study'?'study':'exam';since=Date.now();render(true)}
+window.addEventListener('hashchange',navigate);
+document.addEventListener('input',e=>{
+ if(e.target.id==='reply'){test.items[test.i].ans=e.target.value;$('#sheet').innerHTML=sheet();persist()}
+ if(e.target.id==='find'){search=e.target.value;list()}
+});
+document.addEventListener('change',e=>{
+ if(e.target.tagName!=='SELECT')return;
+ unit=$('#unit').value;source=$('#source').value;filter=$('#filter').value;list()
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
+ const {act,val,key:name}=b.dataset,k=+val;
+ if(dlg.open)dlg.close();
+ switch(act){
+ case 'exam':case 'study':location.hash=act;break;
+ case 'about':info();break;
+ case 'again':case 'mode':
+ if(val===test.mode)return;
+ if(test.submitted||!test.items.some(x=>filled(x)||x.flag)){
+ if(act==='mode'){test.mode=val;persist();exam()}else newPaper()
+ }else modal(act==='mode'?'切换为'+val+'模式？':'重新抽题？','<p>将替换当前试卷，未提交的答案和标记会清空。复习打卡记录保持不变。</p>','<button class="black" data-act="replace" data-val="'+(val||test.mode)+'">确认换卷</button>');break;
+ case 'replace':newPaper(val);break;
+ case 'flag':test.items[test.i].flag=!test.items[test.i].flag;persist();exam();break;
+ case 'jump':jump(k);break;
+ case 'next':if(test.i===14)submit();else jump(test.i+1);break;
+ case 'prev':jump(test.i-1);break;
+ case 'pick':choose(k);break;
+ case 'submit':submit();break;
+ case 'blank':jump(test.items.findIndex(i=>!filled(i)));break;
+ case 'finish':
+ if(test.submitted)return;
+ test.submitted=Date.now();historyList.unshift(test);historyList=historyList.slice(0,100);save('history',historyList);persist();onlyWrong=false;render(true);break;
+ case 'miss':onlyWrong=!onlyWrong;result();break;
+ case 'override':
+ test.items[k].override=!test.items[k].override;historyList=historyList.map(p=>p.submitted===test.submitted?test:p);persist();save('history',historyList);result();if(!onlyWrong)document.querySelectorAll('.result')[k].open=true;break;
+ case 'history':
+ modal('考试记录',historyList.map((p,i)=>'<div class="split hist"><div><b>'+count(p)+' / 15</b>　'+p.mode+'<br><small>'+day(p.submitted)+'　用时 '+time(p.elapsed)+'</small></div><button data-act="old" data-val="'+i+'">查看</button></div>').join('')||'<p>交卷后会在这里保留最近 100 次成绩。</p>');break;
+ case 'old':modal('试卷复盘','<p>'+day(historyList[k].submitted)+'　'+count(historyList[k])+' / 15 题正确</p>'+historyList[k].items.map((r,i)=>detail(r,i)).join('')+'<button class="wide" data-act="history">返回考试记录</button>');break;
+ case 'errors':{const bad=misses();modal('错题本','<p class="muted">最近 100 套试卷中，最后一次未答对的考点。再次答对后自动移出。</p>'+(bad.map((r,i)=>detail(r,i)).join('')||'<p>目前没有错题。</p>')+(bad.length&&test.submitted?'<button class="wide black" data-act="redo">错题优先组卷（15 题）</button>':''));break}
+ case 'redo':newPaper(test.mode,misses().map(r=>r.key));break;
+ case 'tick':{const record=checks[name]??={};if(record[k])delete record[k];else record[k]=day(Date.now());save('checks',checks);list();document.querySelector('[data-key="'+name+'"][data-val="'+k+'"]')?.focus({preventScroll:true});break}
+ case 'export':exportChecks();break;
+ case 'clue':{const x=by[name];modal(x.name,'<p class="muted">'+groups[x.g]+'</p><p>'+x.q+'</p><p><b>辨认要点</b>　'+x.ex+'</p>'+(x.alts.length>1?'<p>其他可接受写法　'+x.alts.slice(1).join('、')+'</p>':'')+'<p class="muted">'+x.refs+(x.freq?'，'+x.freq:'')+'</p>');break}
+ case 'clearfilter':unit=source=filter='all';search='';study();break;
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey||dlg.open||view!=='exam'||test.submitted||e.repeat)return;
+ if(e.target.id==='reply'){if(e.key==='Enter'){e.preventDefault();if(test.i===14)submit();else {jump(test.i+1);$('#reply').focus()}}return}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(test.i+(e.key==='ArrowRight'?1:-1))}
+ if(test.mode==='单选'&&/^[a-d]$/i.test(e.key))choose('abcd'.indexOf(e.key.toLowerCase()))
+});
+persist();render();
+</script>
+</html>
