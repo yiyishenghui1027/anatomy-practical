@@ -137,6 +137,29 @@ html[data-theme=dark] .pick[aria-pressed=true]:after{color:var(--blue)}
  .guide h2{font-size:20px}.guide .firstLook{padding:12px}.guide .body .firstLook p{font-size:16px}
  .guide .step{margin-top:13px}
 }
+.slideBox{margin:16px 0;text-align:center;font:14px/1.6 var(--sans);color:var(--muted)}
+.slideBox small{display:block;margin-top:6px;font-size:13px}
+.slideStage{padding:8px;background:var(--soft);border-radius:12px}
+button.scope{position:relative;margin:auto;padding:0;border:0;display:block;width:min(100%,calc(var(--ratio,1) * 350px));height:auto;min-height:0;background:none;overflow:hidden;cursor:zoom-in;border-radius:7px}
+.scope img{display:block;width:100%;height:auto}
+.scope i{position:absolute;transform:translate(-50%,-50%);border:2.5px solid #ff293b;border-radius:50%;box-shadow:0 0 0 1px white,inset 0 0 0 1px white,0 1px 5px #0008;pointer-events:none}
+.slideHead{margin-bottom:6px;font-weight:600;color:var(--deep)}
+.slideBox .spots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.spots button{padding:6px 10px;min-height:32px;font-size:14px}
+.spots button[aria-pressed=true]{background:var(--blue);color:var(--surface);border-color:var(--blue)}
+.slideBox .plateKey,.slideHint{padding:9px 12px;border:1px solid var(--line);border-radius:10px;text-align:left}
+.plateKey summary,.slideHint summary{display:block;font:500 14px/1.6 var(--sans);color:var(--deep);cursor:pointer}
+.plateKey summary:before,.slideHint summary:before{content:'＋ ';font-weight:bold}
+.plateKey[open] summary:before,.slideHint[open] summary:before{content:'− '}
+.scope.original{width:min(100%,530px);margin:10px auto 0}
+.q.photoPrompt{font-size:clamp(17px,1.6vw,21px);line-height:1.6;margin:12px 0}
+.slideHint{margin:0 0 14px;line-height:1.7}
+dialog.photoZoom{width:min(97vw,1080px);max-width:97vw;max-height:96dvh;overflow:hidden;background:var(--surface);color:var(--ink);padding:0;border:0;border-radius:12px}
+.photoZoom>.split{padding:6px 14px;font-size:14px}
+.panner{overflow:auto;max-height:calc(96dvh - 62px);overscroll-behavior:contain}
+.photoZoom button.zoomed{width:100%;max-width:none;border-radius:0}
+.photoZoom button.larger{width:210%;cursor:zoom-out}
+@media(max-width:650px){button.scope:not(.zoomed):not(.original){width:min(100%,calc(var(--ratio) * 295px))}.scope i{border-width:2px}}
 </style>
 <header><div class="wrap"><div class="brand"><span class="stamp" aria-hidden="true">解</span>系统解剖学</div><nav><button data-act="exam">模拟测试</button><button data-act="study">复习打卡</button></nav><div class="utilities"><button class="link" data-act="about">题库说明</button>
 <label class="appearance"><select id="appearance" aria-label="外观模式"><option value="auto">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select></label></div></div></header>
@@ -269,7 +292,7 @@ const raw=`
 腹后内侧核 21 丘脑腹后核层面的切片上，偏向第三脑室一侧、接收面部感觉的核团叫什么？ 腹后内侧核接收面部感觉，腹后外侧核接收躯干和四肢的感觉。 VPM,VPM核,丘脑腹后内侧核
 腹后外侧核 5 丘脑腹后核层面的切片上，偏向内囊一侧、接收内侧丘系传入的核团叫什么？ 由内侧丘系传来的躯干和四肢感觉主要到达腹后外侧核。 VPL,VPL核,丘脑腹后外侧核
 底丘脑核 4 间脑切片中，丘脑腹侧、黑质背侧可见一枚扁透镜形的灰质核团。请辨认。 在腹外侧核断面上，以黑质为下方参照寻找底丘脑核。 丘脑底核,丘脑下核,STN
-内侧膝状体 3 间脑后部冠状切片上，丘脑枕下方两团灰质中偏内、与下丘臂相连的一团叫什么？ 以第三脑室定内侧，观察丘脑枕下方与下丘臂相连的灰质团。
+内侧膝状体 3 中脑上丘平面的切片上，外上方可见与下丘臂相连的丘脑后下部隆起。请辨认。 先用水管确定中线，再向外上方找与下丘臂相连的小隆起。
 #t 端脑与脑膜
 尾状核头 11 冠状切开的大脑标本上，侧脑室前角外侧壁有一处灰质膨隆，位于内囊前肢内侧。这是什么结构？ 侧脑室前角和内囊前肢之间的膨大部分是尾状核头。 尾状核头部
 豆状核 5 水平切开的大脑标本上，内囊外侧有一块楔形灰质，包含壳和苍白球。请写出这一整体的名称。 壳在外侧，苍白球在内侧，二者合称豆状核。
@@ -399,7 +422,7 @@ const challenges={
 "侧角":[["胸髓切片上，指针位于一小块向白质突出的灰质。它与中央管大致在同一横线上。名称及与后角的位置关系是哪组？","*胶状质;靠近后角根部的前方;紧邻后角尖端的深面","侧角从前后角之间向外突出，位置比后角尖端靠前。胶状质在后角近尖端处。"]],
 "薄束":[["比较颈髓与腰髓的横切片。标记区在颈髓后索内，向下到腰髓仍有同名纤维束。名称及其在颈髓后索的位置是哪组？","*楔束;接近后正中隔;接近后角内侧缘","腰髓的后索只有薄束。到了颈髓，楔束加在外侧，薄束仍靠后正中隔。"]],
 "楔束":[["颈髓横切片上，标记区夹在后角内侧缘与后索内的一条细隔之间，未贴到正中线。名称及其相对后中间沟的位置是哪组？","*薄束;在后中间沟外侧;在后中间沟内侧","楔束在后索外侧，向上接楔束核。薄束始终靠中线，向上接薄束核。"]],
-"皮质脊髓侧束":[["颈髓横切片上，标记区在后角外侧，靠近后角根部，内有从对侧大脑皮质下行、已在延髓交叉的纤维。该束位于哪一区？","?侧索的后部;侧索的前部;后索的外侧部;后索的内侧部","先认后角。皮质脊髓侧束在后角外侧，属侧索后部。后角内侧才是薄束、楔束所在的后索。"]],
+"皮质脊髓侧束":[["胸髓横切片上，标记区在后角外侧，靠近后角根部，内有从对侧大脑皮质下行、已在延髓交叉的纤维。该束位于哪一区？","?侧索的后部;侧索的前部;后索的外侧部;后索的内侧部","先认后角。皮质脊髓侧束在后角外侧，属侧索后部。后角内侧才是薄束、楔束所在的后索。"]],
 "薄束核":[["延髓下段横切片上，后索深部有两团相邻灰质。指针在贴近后正中隔的一团，可见纤维从其腹侧弯向中线。这是哪一核？","楔束核 迷走神经背核 舌下神经核","贴后正中隔的是薄束核，向外紧邻楔束核。舌下神经核和迷走神经背核在更靠近中央管或脑室底的灰质内。"]],
 "楔束核":[["延髓下段横切片上可见中央管。后索深部两团相邻灰质中，标记的一团外侧靠近三叉神经脊束及核，腹侧可见弓形纤维。应选哪一核？","薄束核 迷走神经背核 舌下神经核","由后正中沟向外依次找薄束核、楔束核。弓形纤维从这两核发出，偏外的一团是楔束核。"]],
 "内弓状纤维":[["延髓下段切片中，从后方两团灰质发出的纤维绕过中央管，指针在弯曲段上。应如何标注名称和此处纤维的走向？","*内侧丘系交叉;尚在同侧，向腹内侧弯行;已到正中线，左右纤维相交","从薄束核和楔束核出来的弧形段是内弓状纤维。两侧纤维在中央管腹侧相交处才标内侧丘系交叉。"]],
@@ -428,7 +451,7 @@ const challenges={
 "腹后内侧核":[["经丘脑腹后核的切片上，标记区位于两个相邻感觉中继区中靠近第三脑室的一侧。名称与它接收的主要感觉来源是哪组？","*腹后外侧核;来自面部;来自躯干与四肢","三叉神经传入的面部感觉到腹后内侧核。躯干和四肢的感觉到邻近的腹后外侧核。"]],
 "腹后外侧核":[["经丘脑腹后核的切片上，第三脑室和内囊分别位于丘脑两边。若标记内侧丘系终止的区域，应选哪一核、靠哪一边？","*腹后内侧核;靠近内囊的一边;靠近第三脑室的一边","内侧丘系传递躯干、四肢的感觉，终止于腹后外侧核，位置偏向内囊。通路名称里的“内侧”容易让人误选腹后内侧核。"]],
 "底丘脑核":[["间脑与中脑交界的冠状切片上，指针指向丘脑下方一个小透镜状灰质团。名称及与中脑深色弧带的关系如何配对？","*黑质;位于深色弧带背侧;本身构成深色弧带","先定出黑质这条弧带。它背侧与丘脑之间的透镜形小团才是底丘脑核。"]],
-"内侧膝状体":[["间脑后部冠状切片上，丘脑枕下方有内外相邻的两团灰质。要标出听觉中继所在的一团，应选哪个位置和纤维联系？","?两者中偏内，连下丘臂;两者中偏外，连下丘臂;两者中偏内，连上丘臂;两者中偏外，连上丘臂","先用第三脑室定内侧。丘脑枕下方偏内的灰质团是内侧膝状体，与下丘臂相连。外侧那团与视觉通路有关。"]],
+"内侧膝状体":[["中脑上丘平面横切片外上方可见丘脑后下部的灰质隆起。要标出听觉中继所在的一团，应选哪个位置和纤维联系？","?两者中偏内，连下丘臂;两者中偏外，连下丘臂;两者中偏内，连上丘臂;两者中偏外，连上丘臂","中脑上丘层面外上方的小隆起对应内侧膝状体，与下丘臂相连。外侧那团与视觉通路有关。"]],
 "尾状核头":[["水平切开的大脑标本上，前部有一团灰质向侧脑室前角内凸出。针尖紧贴室腔，朝外越过一条白质带后才到另一块楔形灰质。针尖指向哪一结构？","豆状核 壳 内侧苍白球","直接贴侧脑室前角的是尾状核头。由此向外跨过内囊前肢，才到豆状核，壳和苍白球都在后者之内。"]],
 "豆状核":[["水平切开的大脑标本上，一块楔形灰质被薄白质板分层。标记范围包括颜色较深和较浅的各层。整体名称及其相对内囊的位置是哪组？","*尾状核头;在内囊外侧;在内囊内侧","壳和苍白球合起来构成豆状核，整体位于内囊外侧。尾状核头在内囊前肢内侧，贴近侧脑室前角。"]],
 "壳":[["水平切开的大脑标本上，从岛叶方向向内观察豆状核，针尖落在尚未跨过第一条核内白质板的深色部分。应选哪项？","外侧苍白球 内侧苍白球 尾状核头","从外向内依次是壳、外侧苍白球、内侧苍白球。壳较深，外侧苍白球虽然叫外侧，位置仍然比壳靠内。"]],
@@ -553,13 +576,87 @@ function sheet(){
  const n=test.items.filter(filled).length;
  return '<div class="split"><h2>答题卡</h2><span class="muted">已答 '+n+' / 15</span></div>'+track(n/15*100)+'<div class="map">'+test.items.map((r,i)=>'<button data-act="jump" data-val="'+i+'" class="'+(filled(r)?'chosen ':'')+(test.i===i?'here ':'')+(r.flag?'pin':'')+'" aria-label="第 '+(i+1)+' 题，'+(filled(r)?'已答':'未答')+(r.flag?'，已标记':'')+'" '+(i===test.i?'aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</div>'
 }
+// 坐标相对于考试用切片的可见范围，单位为百分比。圆圈仅定位，不描绘结构边界。
+const plates={
+ '67':['颈髓 · 后索局部',900,254,{'薄束':[54,71,3,18],'楔束':[62,61,3,15]}],
+ '67b':['胸髓',900,764,{'胶状质':[72,30,4,4],'侧角':[69,62,3.2,4.5],'皮质脊髓侧束':[76,43,4.8,8]}],
+ '70':['延髓 · 内侧丘系交叉平面',900,888,{'薄束核':[58,12,4.6,7],'楔束核':[68,28,4,5],'内弓状纤维':[63,49,4,5],'内侧丘系交叉':[49,58,5,4]}],
+ '71':['延髓 · 橄榄中部',900,670,{'舌下神经核':[54,26,2.9,3.6],'迷走神经背核':[59.2,20.3,2.7,4.3],'孤束及核':[65.3,22,3,3.6],'三叉神经脊束及核':[76,38,4.6,5],'锥体束':[40,92,7,5]}],
+ '73':['脑桥 · 面神经丘平面',900,821,{'斜方体及内侧丘系':[49,50,13,4],'展神经核':[45.5,24,3.6,3.5]}],
+ '75':['脑桥中部 · 半侧',477,970,{'三叉神经脑桥核':[56,35,5,4.6],'三叉神经运动核':[64,43.5,5.3,3],'三叉神经根':[31,49,8,3.4]}],
+ '76':['中脑 · 下丘平面',900,923,{'小脑上脚交叉':[46.5,59,13,6],'滑车神经核':[43,43.6,2.4,2.2]}],
+ '77':['中脑 · 上丘平面',900,720,{'大脑脚底':[21,81,5,6],'黑质':[30,73,5,5],'红核':[40,63,6.6,10],'动眼神经副核':[43.4,36,2.2,2.6],'内侧膝状体':[88,34,4,5]}],
+ '79':['小脑 · 深核',900,693,{'顶核':[51.7,44,2,3.4],'球状核':[56.7,41,2,3.3],'栓状核':[60,55,2.4,6.8],'齿状核':[71,60,5.7,13]}],
+ '84':['间脑 · 腹外侧核平面',842,970,{'底丘脑核':[29,70,7,4]}],
+ '85':['间脑 · 腹后核平面',683,970,{'腹后内侧核':[40,78,6,4],'腹后外侧核':[58,70,6,5]}]
+};
+const sectionIndex=new Map(Object.entries(plates).flatMap(([id,p])=>Object.keys(p[3]).map(k=>[k,id])));
+function sectionPhoto(name,review=false){
+ const id=sectionIndex.get(name);if(!id)return '';
+ const [title,w,h,points]=plates[id],page=parseInt(id),url='assets/sections/'+id+'.webp';
+ function frame(k){
+  const [x,y,a,b]=points[k];
+  return '<button type="button" class="scope" aria-label="放大圈选切片" style="--ratio:'+w/h+'"><img width="'+w+'" height="'+h+'" src="'+url+'" alt="切片辨认，目标在红圈内"><i style="left:'+x+'%;top:'+y+'%;width:'+2*a+'%;height:'+2*b+'%"></i></button>'
+ }
+ const stage='<div class="slideStage">'+frame(name)+'</div>';
+ if(!review)return '<div class="slideBox">'+stage+'<small>红圈内为考查区域 · 点图放大</small></div>';
+ return '<div class="slideBox reviewPlate"><div class="slideHead">'+title+' · 点图放大</div>'+stage+
+ '<div class="spots">'+Object.keys(points).map(k=>'<button data-spot="'+k+'" aria-pressed="'+(k===name)+'">'+k+'</button>').join('')+'</div>'+
+ '<details open class="plateKey"><summary>查看原图标注 · 第 '+page+' 页</summary><button class="scope original" type="button" aria-label="放大原图标注"><img loading="lazy" src="assets/sections/'+page+'-key.webp" alt="'+title+'，原图标注"></button><small>陈睿佳《解剖实习总结》'+(page===85?' · 圈选图用右半侧，原标注在左侧。VPM 为腹后内侧核，VPL 为腹后外侧核。':'')+'</small></details></div>'
+}
+const zoomBox=document.createElement('dialog');
+zoomBox.className='photoZoom';
+document.body.append(zoomBox);
+document.addEventListener('click',e=>{
+ const spot=e.target.closest('[data-spot]');
+ if(spot){
+  const plate=spot.closest('.reviewPlate'),wrap=document.createElement('div');
+  wrap.innerHTML=sectionPhoto(spot.dataset.spot);
+  plate.querySelector('.slideStage').replaceWith(wrap.querySelector('.slideStage'));
+  plate.querySelectorAll('[data-spot]').forEach(b=>b.setAttribute('aria-pressed',b===spot));return
+ }
+ const frame=e.target.closest('button.scope');if(!frame)return;
+ const clone=frame.cloneNode(true);
+ clone.classList.add('zoomed');clone.setAttribute('aria-label','切换放大倍数');
+ zoomBox.innerHTML='<div class="split"><b>点图切换放大倍数</b><button class="close" aria-label="关闭大图">×</button></div><div class="panner"></div>';
+ const pan=zoomBox.querySelector('.panner');pan.append(clone);
+ zoomBox.querySelector('.close').onclick=()=>zoomBox.close();
+ clone.onclick=ev=>{
+  const r=clone.getBoundingClientRect(),x=ev.detail?(ev.clientX-r.left)/r.width:.5,y=ev.detail?(ev.clientY-r.top)/r.height:.5;
+  clone.classList.toggle('larger');pan.scrollLeft=x*clone.offsetWidth-pan.clientWidth/2;pan.scrollTop=y*clone.offsetHeight-pan.clientHeight/2;
+ };
+ zoomBox.showModal();pan.scrollTop=0;pan.scrollLeft=0;
+});
+zoomBox.onclick=e=>{if(e.target===zoomBox)zoomBox.close()};
+zoomBox.onclose=()=>zoomBox.replaceChildren();
+const positionTasks={
+ 皮质脊髓侧束:'红圈所示的下行纤维位于哪一区？',
+ 锥体束:'红圈内大部分下行纤维在此处和交叉后分别位于哪里？',
+ 斜方体及内侧丘系:'先说横穿中线的纤维，再说上行纤维。哪组名称和位置都符合红圈？',
+ 三叉神经根:'红圈所示神经根连接脑桥的哪个部位？感觉根与运动根哪一束较粗？',
+ 大脑脚底:'以黑质和脚间窝为参照，红圈的位置是哪一项？',
+ 小脑上脚交叉:'红圈内的交叉出现在哪个层面？它与中脑水管的位置关系如何？',
+ 内侧膝状体:'红圈结构在两个膝状体中偏哪侧？它与哪条纤维臂相连？',
+ 孤束及核:'与另一组束及核相比，红圈内结构的名称和相对位置是哪组？',
+ 三叉神经脊束及核:'红圈内这组结构叫什么？纤维束与核团怎样排列？',
+ 侧角:'红圈内的结构叫什么？它与后角的位置关系如何？',
+ 腹后内侧核:'红圈所示核团叫什么？主要接收哪一部位的感觉？',
+ 腹后外侧核:'红圈所示核团叫什么？在腹后核群中偏向哪一侧？'
+};
+function photoQuestion(item,x){
+ const stem=esc(item.mcQ||x.q);
+ if(!sectionIndex.has(x.name))return '<h2 class="q" id="question">'+stem+'</h2>';
+ const prompt=!item.mcAnswer?'请写出红圈所示的结构名称。':item.mcAnswer===item.key?'红圈所示的结构是哪一项？':positionTasks[item.key]||'哪一项的名称和描述都符合红圈所示的结构？';
+ return sectionPhoto(x.name)+'<h2 class="q photoPrompt" id="question">'+prompt+'</h2><details class="slideHint"><summary>查看文字线索</summary>'+stem+'</details>'
+}
+
 function exam(){
  const i=test.i,item=test.items[i],x=by[item.key],choice=test.mode==='单选';
- app.innerHTML=`<div class="split hero"><div><h1>期末标本模拟考</h1><p class="sub">每套 15 题，按往年频次和实习重点抽题</p></div>
+ app.innerHTML=`<div class="split hero"><div><h1>期末标本模拟考</h1><p class="sub">每套 15 题 · 切片看图辨认，大体标本按文字辨认</p></div>
  <div class="controls"><div class="seg">${['单选','默写'].map(m=>'<button data-act="mode" data-val="'+m+'" aria-pressed="'+(test.mode===m)+'" class="'+(test.mode===m?'on':'')+'">'+m+'模式</button>').join('')}</div><button data-act="again">换一套</button></div></div>
  <div class="grid"><section class="panel paper"><div class="split"><div class="meta"><span><b>${pad(i+1)}</b> / 15</span><span class="tag">${x.material}辨认</span></div>
  <button class="mark ${item.flag?'marked':''}" data-act="flag" aria-pressed="${item.flag}"><i class="flag"></i>${item.flag?'已标记':'标记本题'}</button></div>
- <h2 class="q" id="question">${esc(item.mcQ||x.q)}</h2>
+ ${photoQuestion(item,x)}
  ${choice?'<div class="answers" role="group" aria-labelledby="question">'+item.opts.map((o,k)=>'<button data-act="pick" data-val="'+k+'" class="pick" aria-pressed="'+(item.ans===o)+'"><span>'+'ABCD'[k]+'</span>'+esc(o)+'</button>').join('')+'</div>':'<label for="reply" class="muted">结构名称</label><input id="reply" class="field wide" autocomplete="off" maxlength="64" value="'+esc(item.ans)+'" placeholder="请输入结构名称"><p class="muted hint">'+(pairs[item.key]?'请写全两部分，用“及”或顿号连接，顺序不限。':'可填写常用别名，交卷后可复核判分。')+'</p>'}
  <div class="split actions"><button data-act="prev" ${i?'':'disabled'}>上一题</button><small>${choice?'按 A–D 选择，方向键切题':'按回车键继续'}</small><button class="black" data-act="next">${i===14?'检查并交卷':'下一题'}</button></div></section>
  <aside class="panel side"><div class="clock split"><span class="muted">本次用时</span><span class="digit" id="clock">${time(test.elapsed)}</span></div><div id="sheet">${sheet()}</div>
@@ -670,7 +767,7 @@ const guides={
 "腹后内侧核":["先把一侧丘脑圈出来，再看它后下方那组核中靠中线的一块。","在通过腹后核的切片上，先找两侧丘脑之间的窄缝，即第三脑室。缝的方向是内侧，远离缝是外侧。","在同一侧丘脑下部先找到腹后核区域，再对比相邻的两块。内侧部分是腹后内侧核，标注常写VPM。","记住“脸靠里”，它接收面部感觉。普通切片未必看得见内部界线，须结合课上标出的腹后核范围，别把整个丘脑最内侧都算进去。"],
 "腹后外侧核":["先找丘脑外边的白质带，再看腹后核群中靠这条带的一块。","找左右丘脑之间的第三脑室确定中线。看同一侧丘脑的外边缘，旁边一大片白质是内囊。","在腹后核层面，找到腹后核群中偏外、靠近内囊的部分。它在腹后内侧核外面，标注常写VPL。","记住“身体靠外”，它接收躯干和四肢感觉。针尖若落在外面的白质带上，要考虑内囊。核间界线不清时按邻接关系辨认。"],
 "底丘脑核":["先认上面的大团丘脑和下面的黑质，找两者间像扁豆的小核。","选经过丘脑腹外侧核附近的切面。找中央两侧较大的丘脑，再朝下找大脑脚底上方的弯带，即黑质。","在黑质的上方、内囊内侧看有没有一小块斜放的透镜形灰质。与对侧相应位置作比较。","黑质呈较长的带，底丘脑核短而扁。它位于丘脑下方，和丘脑内部的腹后核群分属不同区域。"],
-"内侧膝状体":["看切片上方左右两大团丘脑，在后部下缘找两个相邻的小团，选靠中线的那个。", "在间脑后部的冠状切片上先找到中线，再找左右丘脑后端膨大的部分，叫丘脑枕。", "在丘脑枕下方，从外向内看两个小团。靠近中脑的一团是内侧膝状体。再用另一侧的同一位置核对。", "靠外的外侧膝状体常能看到分层。靠内的一团与下丘臂相连，参与听觉传导。"],
+"内侧膝状体":["看切片两侧靠上的位置，找像小耳朵一样凸出的一团。", "把两个大脑脚底放在下方。在切片中间找中脑水管，以它为中线，向两侧看。", "从上丘往外沿切片边缘找一个小椭圆形隆起。它靠近中脑的外上方。两侧保存程度可能不同。", "靠外的外侧膝状体常能看到分层。靠内的一团与下丘臂相连，参与听觉传导。"],
 "尾状核头":["看大脑里面两个向前伸的空腔，找凸进空腔外侧壁的圆包。","在经过前部基底核的切面上找到两侧侧脑室前角。先定正中线，再看每个空腔远离中线的一边。","贴着空腔外侧壁、有圆钝轮廓的灰质是尾状核头。再往外有一道白质带，即内囊前肢。","豆状核在白质带另一边，隔着内囊。用“空腔、尾状核头、白带、豆状核”的次序核对。"],
 "豆状核":["在大脑中央弯折的白质带外侧，找像楔子或扁豆的一整块灰质。","水平切面上先找内囊，它像向中线折入的白色折尺。选折尺两臂外侧夹着的整块区域。","看这块区域是否外缘较宽、内侧较尖。外层的壳和内侧颜色较淡的苍白球合起来叫豆状核。","若针只指最外层，要辨认壳。若括号或标记跨过几层、圈住整体，才答豆状核。"],
 "壳":["在扁豆形的灰质块里，找离中线最远的厚厚一层。","先找到内囊外侧的豆状核。确定哪边靠脑表面，哪边靠左右半球之间的缝。","在豆状核外侧找较宽、边缘向外鼓的区域，内侧相邻的是苍白球。它外边还有一条薄白质带。","豆状核是整体，壳只是最外部。别越过外面的白质带，跑到更外侧的一条薄灰质上。"],
@@ -704,6 +801,7 @@ function showGuide(name){
  const links=(guideSources[name]||guideSources[x.g]).map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>').join('');
  dlg.classList.add('guide');
  modal(name,
+  sectionPhoto(name,true)+
   '<div class="firstLook"><strong>'+groups[x.g]+' · '+x.material+'　快速定位</strong><p>'+tip+'</p></div>'+
   (seen.size?'<p class="termHint">点带虚线的词看白话解释，再点一次收起。</p>':'')+steps+
   '<div class="guideFooter"><details><summary>看完再试一次</summary><p>'+x.q+'</p><p>'+x.ex+'</p>'+
@@ -727,7 +825,7 @@ dlg.addEventListener('click',e=>{
 dlg.addEventListener('close',()=>{if(!dlg.open)dlg.classList.remove('guide')});
 
 function study(){
- app.innerHTML=`<div class="split hero"><div><h1>复习打卡</h1><p class="sub">点蓝色名称看辨认方法，点方框打卡。搜索“切片”或“标本”可分类复习。</p></div><button data-act="export">导出打卡记录</button></div>
+ app.innerHTML=`<div class="split hero"><div><h1>复习打卡</h1><p class="sub">点蓝色名称看切片标注和辨认方法，点方框打卡。搜索“切片”或“标本”可分类复习。</p></div><button data-act="export">导出打卡记录</button></div>
  <section class="panel review"><div class="totals" id="totals"></div><div class="search"><input type="search" id="find" placeholder="搜索名称、别名、切片或标本" aria-label="搜索结构" value="${esc(search)}">
  ${[['unit','全部系统',...units],['source','全部来源','重点总结','仅往年频谱'],['filter','全部进度','未初学','未复习','未自测','已完成三轮']].map(([id,...labels])=>'<select id="'+id+'" aria-label="'+labels[0]+'">'+labels.map((label,i)=>'<option value="'+(i?i-1:'all')+'">'+label+'</option>').join('')+'</select>').join('')}</div><div class="split"><span id="found" class="muted"></span><button class="link" data-act="clearfilter">清除筛选</button></div><div id="list"></div></section>
  <p class="foot">打卡和考试记录分别保存在当前浏览器。</p>`;
@@ -753,7 +851,7 @@ function exportChecks(){
 function detail(r,i,editable=false){
  const x=by[r.key],ok=correct(r);
  return `<details class="result"><summary><span class="tag ${ok?'':'missed'}">${ok?'正确':filled(r)?'错误':'未答'}</span>${i+1}. ${r.key}${r.flag?'　◆':''}</summary>
- <p class="serif">${esc(r.mcQ||x.q)}</p><p>你的答案　${esc(r.ans)||'未作答'}</p><div class="ex"><p><strong>参考答案　${esc(r.mcAnswer||x.name)}</strong></p><p>${esc(r.mcWhy||x.ex)}</p><p class="muted">${x.refs}${x.freq?'，'+x.freq:''}</p></div>
+ ${sectionPhoto(x.name,true)}<p class="serif">${esc(r.mcQ||x.q)}</p><p>你的答案　${esc(r.ans)||'未作答'}</p><div class="ex"><p><strong>参考答案　${esc(r.mcAnswer||x.name)}</strong></p><p>${esc(r.mcWhy||x.ex)}</p><p class="muted">${x.refs}${x.freq?'，'+x.freq:''}</p></div>
  ${editable&&filled(r)&&(!ok||r.override)?'<button data-act="override" data-val="'+i+'" class="link">'+(r.override?'撤销自行判对':'我的答案同义，改判为正确')+'</button>':''}</details>`
 }
 function result(){
@@ -772,10 +870,10 @@ function submit(){
  modal('确认交卷？','<p>已答 '+(15-left)+' 题，标记 '+flags+' 题。'+(left?'还有 '+left+' 题未答，交卷后计为错误。':'交卷后可查看成绩和解析。')+'</p>',(left?'<button data-act="blank">去补答</button>':'')+'<button class="black" data-act="finish">确认交卷</button>')
 }
 function info(){
- modal('题库说明',`<p>共 ${bank.length} 个文字辨认考点。范围取自《期末标本考试往年频谱》（22 级之前）和《实习考试重点总结》。排除资料中明确不考的内容。</p>
+ modal('题库说明',`<p>共 ${bank.length} 个辨认考点。范围取自《期末标本考试往年频谱》（22 级之前）和《实习考试重点总结》。排除资料中明确不考的内容。</p>
  <p>每套 15 题。心脏、上半身动脉、下半身动脉各 1 题，静脉随机 0～1 题。视器 1 题，脊神经上、下半身各 1 题，头颈部神经 1 题。脊髓 1 题，脑干 2～3 题，小脑深核、间脑各 1 题，其余 2 题考查端脑、脑膜等结构。</p>
  <p>臂丛按五条分支出题，分别为腋神经、正中神经、尺神经、肌皮神经、桡神经。复习打卡时搜索“臂丛”可集中练习这五项。</p>
- <p>脊髓、小脑、脑干（延髓、脑桥、中脑）和间脑考切片。端脑和脑膜考大体标本，深部结构在切开的大脑标本上辨认。单选和默写均用文字描述。</p>
+ <p>脊髓、小脑、脑干（延髓、脑桥、中脑）和间脑考切片。端脑和脑膜考大体标本，深部结构在切开的大脑标本上辨认。其中 33 个考点配有陈睿佳《解剖实习总结》中的切片图。红圈用于定位，不代表结构边界。绒球和大体标本题保留文字。复习打卡与交卷复盘可查看原图标注。</p>
  <p>单选题考查相邻结构的辨认。选项同时给出名称和位置、走行或层次时，两部分都要符合题干。交卷后可展开每题查看辨认依据。</p>
  <p>同类考点按往年记录次数和课堂重点加权。未标次数的考点保留基础权重。每套题内答案不重复，换卷时降低上一套考点的权重。</p>
  <p>孤束及核、斜方体及内侧丘系、三叉神经脊束及核各按一题和一个打卡项统计。单选和默写共用题库。默写支持部分同义名，交卷后可自行复核。复习打卡独立记录，考试不会自动打卡。</p>
@@ -837,7 +935,7 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('keydown',e=>{
- if(e.target.tagName==='SELECT'||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||dlg.open||view!=='exam'||test.submitted||e.repeat)return;
+ if(zoomBox.open||e.target.tagName==='SELECT'||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||dlg.open||view!=='exam'||test.submitted||e.repeat)return;
  if(e.target.id==='reply'){if(e.key==='Enter'){e.preventDefault();if(test.i===14)submit();else {jump(test.i+1);$('#reply').focus()}}return}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(test.i+(e.key==='ArrowRight'?1:-1))}
  if(test.mode==='单选'&&/^[a-d]$/i.test(e.key))choose('abcd'.indexOf(e.key.toLowerCase()))
