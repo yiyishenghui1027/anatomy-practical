@@ -147,19 +147,37 @@ button.scope{position:relative;margin:auto;padding:0;border:0;display:block;widt
 .slideBox .spots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}
 .spots button{padding:6px 10px;min-height:32px;font-size:14px}
 .spots button[aria-pressed=true]{background:var(--blue);color:var(--surface);border-color:var(--blue)}
-.slideBox .plateKey,.slideHint{padding:9px 12px;border:1px solid var(--line);border-radius:10px;text-align:left}
-.plateKey summary,.slideHint summary{display:block;font:500 14px/1.6 var(--sans);color:var(--deep);cursor:pointer}
-.plateKey summary:before,.slideHint summary:before{content:'＋ ';font-weight:bold}
-.plateKey[open] summary:before,.slideHint[open] summary:before{content:'− '}
+.slideBox .plateKey{padding:9px 12px;border:1px solid var(--line);border-radius:10px;text-align:left}
+.plateKey summary{display:block;font:500 14px/1.6 var(--sans);color:var(--deep);cursor:pointer}
+.plateKey summary:before{content:'＋ ';font-weight:bold}
+.plateKey[open] summary:before{content:'− '}
 .scope.original{width:min(100%,530px);margin:10px auto 0}
 .q.photoPrompt{font-size:clamp(17px,1.6vw,21px);line-height:1.6;margin:12px 0}
-.slideHint{margin:0 0 14px;line-height:1.7}
+
 dialog.photoZoom{width:min(97vw,1080px);max-width:97vw;max-height:96dvh;overflow:hidden;background:var(--surface);color:var(--ink);padding:0;border:0;border-radius:12px}
 .photoZoom>.split{padding:6px 14px;font-size:14px}
 .panner{overflow:auto;max-height:calc(96dvh - 62px);overscroll-behavior:contain}
 .photoZoom button.zoomed{width:100%;max-width:none;border-radius:0}
 .photoZoom button.larger{width:210%;cursor:zoom-out}
 @media(max-width:650px){button.scope:not(.zoomed):not(.original){width:min(100%,calc(var(--ratio) * 295px))}.scope i{border-width:2px}}
+.dialog.guide:has(.atlas){max-width:min(95vw,940px)}
+.atlas{scroll-margin-top:76px;font:14px/1.55 var(--sans);margin:10px 0 21px;color:var(--muted)}
+.atlasTitle,.atlas figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.atlasTitle strong{color:var(--deep);font-size:17px}
+.atlasGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:10px 0}
+.atlas figure{margin:0;border-radius:12px;padding:10px;border:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
+.atlas figcaption b{color:var(--ink);font-size:15px}
+.atlas figcaption small{font-size:12px}
+.atlas .current{border-color:var(--blue);background:var(--soft)}
+.atlas .current small{color:var(--deep);font-weight:600}
+.atlas .scope.original{margin:auto;width:100%;max-width:650px}
+.atlasNote{margin:6px 0}
+.galleryNav{display:flex;justify-content:center;align-items:center;gap:12px;font-size:14px;padding:7px 4px}
+.galleryNav button{min-height:34px;padding:5px 12px}
+.photoZoom:has(.galleryNav) .panner{max-height:calc(96dvh - 114px)}
+.photoZoom .zoomed.original:not(.larger){width:min(100%,calc((96dvh - 120px) * var(--aspect)));margin:auto}
+.photoZoom .zoomed.original.larger{margin:0}
+@media(max-width:500px){.atlasGrid{gap:10px}.atlas figure{padding:8px}.photoZoom>.split b{font-size:13px}}
 </style>
 <header><div class="wrap"><div class="brand"><span class="stamp" aria-hidden="true">解</span>系统解剖学</div><nav><button data-act="exam">模拟测试</button><button data-act="study">复习打卡</button></nav><div class="utilities"><button class="link" data-act="about">题库说明</button>
 <label class="appearance"><select id="appearance" aria-label="外观模式"><option value="auto">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select></label></div></div></header>
@@ -199,14 +217,14 @@ const raw=`
 #l 下半身动脉
 腹腔干 - 腹主动脉刚穿过膈后，其前壁发出一条短粗的动脉干，很快分出通往胃、肝和脾的分支。请辨认。 短干和很快分叉的外形是主要标志。 腹腔动脉干
 肠系膜上动脉 - 在腹腔干下方，一条动脉起自腹主动脉前壁，经胰颈后方进入小肠系膜。供应阑尾的动脉可向上追溯至这条主干。它叫什么？ 题目要求辨认腹主动脉直接发出的主干。
-股动脉 - 一条动脉从腹股沟韧带深面进入大腿，在股三角内位于同名静脉外侧。请写出它在大腿的名称。 髂外动脉经过腹股沟韧带深面后续为股动脉。
+股动脉 - 在大腿前面，针尖标记腹股沟韧带下方的一条动脉。它在股三角上端位于股静脉外侧，向下进入收肌管。请写出这段动脉的名称。 髂外动脉经过腹股沟韧带深面后续为股动脉。
 腹壁下动脉 - 在腹股沟韧带的上方，一条动脉从髂外动脉发出，向内上方走至腹直肌后面。它叫什么？ 注意分支点在髂外动脉移行为股动脉之前。
-胫前动脉 7 小腿标本上，一条动脉穿过骨间膜近端进入前群肌之间，继续下行为足背动脉。请辨认。 穿骨间膜至小腿前方，远端续为足背动脉。
+胫前动脉 7 小腿标本上，一条动脉穿过骨间膜上部，进入小腿前群肌之间，在踝关节前方延续为足背动脉。请辨认。 穿骨间膜至小腿前方，远端续为足背动脉。
 胫后动脉 6 小腿后部，一条动脉与胫神经伴行，经内踝后方进入足底。它叫什么？ 内踝后方是追踪这条动脉的可靠位置。
 腓动脉 p 小腿后群深层，一条动脉通常从胫后动脉发出，沿腓骨内侧下行。请辨认。 沿腓骨追踪这条分支，注意它与胫后动脉主干的区别。
 闭孔动脉 p3 在骨盆侧壁，一条动脉与同名神经伴行，通过闭膜管进入大腿内侧。请辨认。 通过闭膜管进入大腿内侧是辨认关键。
 #v 静脉
-头静脉 16 从手背静脉网桡侧起，沿前臂外侧上行，最后沿三角肌与胸大肌之间的沟进入深部。这是哪条浅静脉？ 桡侧起始和三角胸肌间沟是两个定位点。
+头静脉 16 一条浅静脉起自手背静脉网的拇指侧，沿前臂外侧上行，在肩前进入三角肌与胸大肌之间的沟。请写出这条静脉的名称。 桡侧起始和三角胸肌间沟是两个定位点。
 贵要静脉 - 上肢的一条浅静脉起自手背静脉网尺侧，经前臂内侧上行，在臂中部附近穿入深筋膜。请辨认。 头静脉走外侧，贵要静脉走内侧。
 大隐静脉 7 下肢浅静脉经内踝前方上行，沿小腿和大腿内侧走行，最后汇入股静脉。请辨认。 内踝前方对应大隐静脉，外踝后方对应小隐静脉。
 小隐静脉 - 下肢浅静脉绕外踝后方，沿小腿后面上行，通常在腘窝内汇入腘静脉。它叫什么？ 从外踝后方向腘窝追踪即可辨认。
@@ -245,8 +263,8 @@ const raw=`
 副神经 p3 颈后三角可见一条神经自胸锁乳突肌后缘出现，斜向后下方进入斜方肌。请辨认。 将胸锁乳突肌和斜方肌联系起来的是副神经。 第十一对脑神经
 喉返神经 p4 左侧一条神经绕过主动脉弓下方，再沿气管与食管之间的沟上行入喉。它叫什么？ 左侧绕主动脉弓，右侧绕锁骨下动脉，之后均向上返行。 左喉返神经
 展神经 p2 脑桥延髓沟靠近正中处有一条脑神经出脑，入眶后支配外直肌。请辨认。 外直肌使眼球外展，由第六对脑神经支配。 外展神经,第六对脑神经
-颈上神经节 2 在上颈部，颈内动脉后方可见颈交感干最上方的梭形膨大。请写出该结构的名称。 位于颈交感干上端，是颈部交感神经节中最大者。 颈交感干上神经节,上颈神经节
-舌咽神经舌支 p 在舌根部，负责舌后1/3一般感觉和味觉的第九对脑神经分支叫什么？ 请写出神经和分支名，注意舌根与舌前部的感觉来源不同。 舌咽神经的舌支
+颈上神经节 2 上颈部标本中，针尖标记颈内动脉后方的一处梭形膨大。它向下延续为颈交感干，向上发出分支伴颈内动脉走行。该膨大叫什么？ 位于颈交感干上端，是颈部交感神经节中最大者。 颈交感干上神经节,上颈神经节
+舌咽神经舌支 p 在咽侧壁，针尖指向一条经过腭扁桃体附近、进入舌根的神经分支。它传导舌后1/3的一般感觉和味觉。请写出该分支的全名。 请写出神经和分支名，注意舌根与舌前部的感觉来源不同。 舌咽神经的舌支
 #s 脊髓
 胶状质 8 脊髓横切片上，灰质后角尖端附近有一片染色较浅、呈半透明胶冻样的区域。请辨认。 先确定后角，再找靠近后角尖的浅染区。 后角胶状质,脊髓胶状质
 侧角 6 胸髓横切片上，前角和后角之间的灰质向外侧形成明显突起。这个突起叫什么？ 胸髓灰质向外侧突出的部分为侧角，其中可见中间外侧核。 灰质侧角,中间外侧核
@@ -287,7 +305,7 @@ const raw=`
 球状核 u 小脑切片上，位于顶核外侧、栓状核内侧，由数个小灰质团组成的是哪一核？ 从正中向外数，球状核排在第二。 小脑球状核
 栓状核 3 小脑切片中，位于球状核外侧、紧靠齿状核门内侧的核团叫什么？ 由外向内先见齿状核，随后是栓状核。 小脑栓状核
 齿状核 4 小脑切片上，半球白质深部最外侧有一团褶皱明显、形似带缺口的囊状灰质。请辨认。 小脑四对深核中，它最大、最靠外，轮廓呈锯齿状。 小脑齿状核
-绒球 p 小脑切片上，小脑中脚下方、靠近脑桥小脑角有一小簇细叶，外面是皮质，内部可见白质芯。这一小叶叫什么？ 先找小脑中脚，在它下方辨认靠外侧、表面覆有皮质的小叶。 小脑绒球
+绒球 p 在脑桥小脑角附近，标记的小叶位于小脑中脚下方，由一簇细叶组成，表面覆盖皮质，内部有白质伸入。请写出该小叶的名称。 先找小脑中脚，在它下方辨认靠外侧、表面覆有皮质的小叶。 小脑绒球
 #d 间脑
 腹后内侧核 21 丘脑腹后核层面的切片上，偏向第三脑室一侧、接收面部感觉的核团叫什么？ 腹后内侧核接收面部感觉，腹后外侧核接收躯干和四肢的感觉。 VPM,VPM核,丘脑腹后内侧核
 腹后外侧核 5 丘脑腹后核层面的切片上，偏向内囊一侧、接收内侧丘系传入的核团叫什么？ 由内侧丘系传来的躯干和四肢感觉主要到达腹后外侧核。 VPL,VPL核,丘脑腹后外侧核
@@ -350,7 +368,7 @@ function shuffle(arr){let a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Ma
 // * 交叉组合两个近邻结构和两种定位关系。? 在同一区域辨别四种描述。
 const challenges={
 "前室间支":[["心脏胸肋面，针尖处的血管与心大静脉伴行。沿它向远端追，可见多支穿入室间隔的细支。所指是哪支动脉？","后室间支 旋支 右冠状动脉","先用心大静脉和胸肋面定位前室间沟。后室间支与心中静脉同行，旋支沿房室交界处绕行。"]],
-"后室间支":[["心脏膈面，针尖标记一条与心中静脉伴行的动脉。沿它向心底方向追至两条沟相交的位置。它是哪支？","前室间支 旋支 右冠状动脉","针在离开房室交界、沿室间沟走向心尖的那一段。右冠状动脉主干和旋支沿冠状沟走行。"]],
+"后室间支":[["在心脏膈面，针尖标记一条与心中静脉伴行的动脉。它从冠状沟与室间沟的交会处沿两心室之间的沟走向心尖。这是哪一支？","前室间支 旋支 右冠状动脉","针在离开房室交界、沿室间沟走向心尖的那一段。右冠状动脉主干和旋支沿冠状沟走行。"]],
 "左冠状动脉":[["在肺动脉干和一侧心耳之间发现一段短干。针位于分叉前，一支沿房室交界走，另一支与心大静脉伴行至心尖。针指何处？","右冠状动脉 前室间支 旋支","先确认两条下游分支分别是旋支和前室间支。两者分叉以前的共同短干才是左冠状动脉。"]],
 "右冠状动脉":[["针尖处的动脉近端从主动脉窦发出，沿房室交界走行，远端绕过心的锐缘进入膈面。它是哪条血管？","左冠状动脉 旋支 后室间支","心的锐缘主要由右心室构成。旋支也走冠状沟，但绕向心左缘，后室间支在室间沟内走行。"]],
 "旋支":[["从心大静脉沿室间沟向心底追，在它转弯进入房室交界后，可见另一条动脉与它并行并绕向心的后面。转弯后的伴行动脉是哪一支？","前室间支 后室间支 右冠状动脉","同一条静脉在不同沟内的伴行动脉会改变。在前室间沟伴行的是前室间支，进入左侧冠状沟后伴行的是旋支。"]],
@@ -366,7 +384,7 @@ const challenges={
 "二尖瓣前尖":[["从心室流出道向房室口看，标记瓣叶的一面朝向流出道，瓣根与动脉根部有纤维连续。针指哪一片？","二尖瓣后尖 三尖瓣前瓣 三尖瓣隔侧瓣","与主动脉根部的纤维连续是二尖瓣前尖的定位点。后尖沿左室游离壁附着。"]],
 "二尖瓣后尖":[["在形成心尖的心室内，针指一片沿游离壁占据较长一段瓣环的瓣叶，边缘常有数个扇区。它是哪一片？","二尖瓣前尖 三尖瓣后瓣 三尖瓣隔侧瓣","心尖主要由左心室构成。瓣环附着范围长且常有分叶的是后尖，前尖邻主动脉口。"]],
 "甲状腺上动脉":[["颈动脉分叉附近有一支血管在舌骨大角下方转向前下方，沿喉外侧下降，在腺体表面分支。它是哪条动脉？","舌动脉 面动脉 上颌动脉","沿喉外侧下行到腺体上极的是甲状腺上动脉。舌动脉从大角附近向前深入舌骨舌肌，面动脉趋向下颌下腺。"]],
-"面动脉":[["下颌下区一支动脉与腺体关系密切，远端在咬肌前缘改变方向后转入浅层，走行迂曲。这是哪条动脉？","舌动脉 上颌动脉 颞浅动脉","沿咬肌前缘翻过下颌骨下缘的是面动脉。上颌动脉走下颌颈深面，舌动脉走舌骨舌肌深面。"]],
+"面动脉":[["在下颌下区，标记的动脉紧邻下颌下腺，在咬肌前缘绕过下颌骨下缘，随后向口角方向迂曲上行。这是哪条动脉？","舌动脉 上颌动脉 颞浅动脉","沿咬肌前缘翻过下颌骨下缘的是面动脉。上颌动脉走下颌颈深面，舌动脉走舌骨舌肌深面。"]],
 "舌动脉":[["一支颈外动脉分支在舌骨大角附近与第十二对脑神经相交，随后两者被一层扁肌隔开。针尖在肌深面的动脉上。它是哪一支？","面动脉 甲状腺上动脉 上颌动脉","舌骨舌肌把浅面的舌下神经与深面的舌动脉分开。面动脉则绕至下颌骨下缘。"]],
 "颞浅动脉":[["腮腺上端一支血管伴耳颞神经，穿出腮腺后越过颧弓根部。针指的是哪条动脉？","上颌动脉 面动脉 舌动脉","颞浅动脉在耳前跨过颧弓。上颌动脉也起自腮腺内，但转向下颌颈深面，面动脉绕过下颌骨下缘。"],["从头皮两支分别朝额部和顶部分布的血管往下追，二者在耳屏前方汇成一干。再往下可追到腮腺内。共同干是哪条动脉？","上颌动脉 面动脉 舌动脉","沿额支、顶支向下追到耳前，能跨过颧弓的是颞浅动脉。同为颈外动脉终支的上颌动脉从下颌颈深面走向颞下窝。"]],
 "上颌动脉":[["从腮腺深部追一条动脉，它在下颌颈与蝶下颌韧带之间穿过，随后与翼外肌相邻。它是哪条动脉？","颞浅动脉 面动脉 舌动脉","关键是进入颞下窝并接近翼外肌。颞浅动脉在耳前上行，面动脉经咬肌前缘翻过下颌骨。"],["一条血管的分支伴神经进入下颌孔。沿分支逆行到颞下窝，针尖标出发出该分支、随后继续向翼腭窝走的主干。应选哪条动脉？","颞浅动脉 面动脉 舌动脉","下牙槽动脉来自上颌动脉。认准主干进入颞下窝并通往翼腭窝，颞浅动脉则沿耳前向上跨过颧弓。"]],
@@ -376,9 +394,9 @@ const challenges={
 "左锁骨下动脉":[["在主动脉弓上找到一条直接发出的血管，沿它可连续追至第一肋外缘，途中未先分为去头颈和上肢的两条大干。名称和常见起点如何配对？","*头臂干;靠近弓与降主动脉交界;靠近弓与升主动脉交界","左锁骨下动脉通常发自弓远端。头臂干在弓近端发出，到右胸锁关节后方分叉。"]],
 "腹腔干":[["沿胰上缘一条迂曲的血管向近端追，它与通向肝的动脉共用一段短干。与供应小肠的那条腹主动脉分支相比，这段短干叫什么，起点高低如何？","*肠系膜上动脉;两者中起点较高;两者中起点较低","沿脾动脉和肝总动脉回追到腹腔干。腹腔干在上，肠系膜上动脉在下。"]],
 "肠系膜上动脉":[["一条腹主动脉分支在胰颈后方发出后向下走，远端进入小肠系膜根。其名称及与十二指肠水平部的关系如何配对？","*腹腔干;跨过水平部前方;经过水平部后方","肠系膜上动脉从胰颈后方向下，跨过十二指肠水平部前方。腹腔干在更高处很快分支。"]],
-"股动脉":[["标记血管穿过腹股沟韧带深面后位于股三角内，继续向收肌管走。针在韧带下方紧邻处，名称和它相对股静脉的位置是哪一组？","*腹壁下动脉;位于股静脉外侧;位于股静脉内侧","在韧带下方的股三角上端，由外向内是股神经、股动脉、股静脉。腹壁下动脉已在韧带上方分出。"]],
+"股动脉":[["标记的动脉从腹股沟韧带深面进入股三角，向下通往收肌管。针尖位于刚过韧带处。哪一项正确描述这段动脉的名称和它与股静脉的位置关系？","*腹壁下动脉;位于股静脉外侧;位于股静脉内侧","在韧带下方的股三角上端，由外向内是股神经、股动脉、股静脉。腹壁下动脉已在韧带上方分出。"]],
 "腹壁下动脉":[["沿腹直肌后面的一支动脉向下追，可见它与腹股沟深环相邻。名称及起点相对腹股沟韧带的位置如何配对？","*股动脉;在韧带上方起始;在韧带下方起始","腹壁下动脉在韧带上方起于髂外动脉。髂外动脉穿过韧带深面后才续为股动脉。"]],
-"胫前动脉":[["近端可见一支动脉穿过小腿骨间膜上部的间隙，远端跨过踝关节。它与哪条神经构成典型的伴行组合？","*胫后动脉;伴腓深神经;伴胫神经","穿骨间膜进入前群的是胫前动脉，伴腓深神经。胫后动脉和胫神经在后群深层同行。"]],
+"胫前动脉":[["在小腿标本上，一条动脉穿过骨间膜上方的间隙，沿骨间膜前面下行到踝关节。哪组动脉名称和伴行神经符合标记处？","*胫后动脉;伴腓深神经;伴胫神经","穿骨间膜进入前群的是胫前动脉，伴腓深神经。胫后动脉和胫神经在后群深层同行。"]],
 "胫后动脉":[["从足底两条主要动脉向近端回追，在踝部见到共同主干。名称与绕过踝部的位置如何配对？","*腓动脉;经过内踝后方;经过外踝后方","胫后动脉经内踝后方入足底。腓动脉沿腓骨内侧下行，主要分支到达外踝附近。"]],
 "腓动脉":[["小腿后群深层一支动脉偏向外下方，部分被拇长屈肌遮盖，远端有分支穿过骨间膜。名称与主干走行是哪一组？","*胫后动脉;沿腓骨内侧下行;沿胫骨后面趋向内踝","腓动脉沿腓骨内侧走，远端有穿支。胫后动脉主干趋向内踝后方。"]],
 "闭孔动脉":[["从大腿内收肌群向骨盆回追一支动脉，见它与神经一起从骨盆侧壁穿出，随即分支绕行于骨孔边缘。该动脉及其典型来源如何配对？","*腹壁下动脉;通常来自髂内动脉;通常来自髂外动脉","闭孔动脉通常起自髂内动脉，穿闭膜管。腹壁下动脉来自髂外动脉，闭孔动脉偶可从它发出，因此穿行位置更可靠。"]],
@@ -403,7 +421,7 @@ const challenges={
 "桡神经":[["在上臂后面翻开肱三头肌，见一条神经伴肱深动脉斜向外下方。它穿过外侧肌间隔，在肘外侧转到前方。所指是哪一支？","腋神经 尺神经 肌皮神经 正中神经","桡神经绕肱骨干后面，再穿外侧肌间隔。腋神经也来自后束，但在肩部就绕过肱骨外科颈。尺神经转入上臂后方时穿的是内侧肌间隔。"],["从肘外侧的浅、深两支逆向追踪，见共同干由上臂后方绕到前方。名称和它贴近肱骨的部位是哪组？","*腋神经;贴肱骨干后面斜行;绕肱骨外科颈横行","桡神经绕肱骨干后面下行，在肘外侧分浅、深支。腋神经在靠肩的外科颈横绕，主要分布到三角肌和小圆肌。"]],
 "膈神经":[["颈根部一条神经进入胸腔后，夹在纵隔胸膜与心包之间。回到颈部和肺门，哪组标志能连续追踪到同一条神经？","?前斜角肌前面，肺根前方;前斜角肌前面，肺根后方;前中斜角肌之间，肺根前方;前中斜角肌之间，肺根后方","膈神经贴前斜角肌前面下降，经过肺根前方到达膈。斜角肌间隙内是臂丛，肺根后方是迷走神经的通路。"]],
 "闭孔神经":[["在腰大肌旁标出一条神经。向远端追，见其分支分别出现在短收肌的前、后两面。名称及其从腰大肌露出的位置如何配对？","*股神经;从腰大肌内侧缘露出;从腰大肌外侧缘露出","短收肌前后是闭孔神经两支的重要标志。闭孔神经从腰大肌内侧缘出来，股神经从外侧缘出来。"],["沿腰大肌内侧缘露出的神经向前下方追，见它贴骨盆侧壁走行。名称和进入大腿前所经的通道是哪组？","*股神经;经闭膜管;经腹股沟韧带深面的肌腔隙","沿腰大肌内侧缘进入骨盆、经闭膜管到大腿内侧的是闭孔神经。股神经在腰大肌外侧，走肌腔隙。"]],
-"股神经":[["大腿前面有一组肌肉，肌腱共同附于髌骨。沿肌支逆向追到腹股沟韧带深面的神经干。名称及近端与腰大肌的关系如何配对？","*闭孔神经;从腰大肌外侧缘露出;从腰大肌内侧缘露出","股神经支配股四头肌，从腰大肌外侧缘出来，经过腹股沟韧带深面。闭孔神经从内侧缘出来并穿闭膜管。"],["一条腰丛分支从腰大肌与髂肌之间下降，在腹股沟韧带深面进入大腿。标记它刚越过韧带的部位。神经名与它相对股动脉的位置是哪组？","*闭孔神经;在股动脉外侧;在股动脉内侧","股神经在腰大肌与髂肌之间下降。韧带下方从外向内依次找股神经、股动脉和股静脉。闭孔神经另走闭膜管。"]],
+"股神经":[["大腿前方一组肌肉的肌腱共同附于髌骨。沿支配这组肌肉的神经分支向上追踪，可在腹股沟韧带深面找到神经干。它叫什么？从腰大肌哪一侧露出？","*闭孔神经;从腰大肌外侧缘露出;从腰大肌内侧缘露出","股神经支配股四头肌，从腰大肌外侧缘出来，经过腹股沟韧带深面。闭孔神经从内侧缘出来并穿闭膜管。"],["一条腰丛分支从腰大肌与髂肌之间下降，在腹股沟韧带深面进入大腿。标记它刚越过韧带的部位。神经名与它相对股动脉的位置是哪组？","*闭孔神经;在股动脉外侧;在股动脉内侧","股神经在腰大肌与髂肌之间下降。韧带下方从外向内依次找股神经、股动脉和股静脉。闭孔神经另走闭膜管。"]],
 "阴部神经":[["一条神经在盆壁附近与血管伴行，绕过坐骨棘后改变方向。名称及接下来经过的通道是哪一组？","*闭孔神经;经坐骨小孔进入会阴;经闭膜管进入大腿内侧","阴部神经绕坐骨棘后经坐骨小孔进入会阴。闭孔神经沿骨盆侧壁向前，穿闭膜管。"]],
 "胫神经":[["在腘窝中央，一条神经比同处的动、静脉更靠浅面。沿它向下追可见分支进入小腿后群。所指是哪条神经？","腓总神经 腓浅神经 腓深神经","胫神经经过腘窝中央，继续到后群。腓总神经沿腘窝外侧走，绕腓骨颈后才分浅、深支。"]],
 "腓总神经":[["标记处紧贴股二头肌腱内侧缘，远端绕一处骨性突起后分开，两支分别进入小腿前群与外侧群。分叉前标记的是哪条神经？","胫神经 腓深神经 腓浅神经","股二头肌腱可引向腓骨头。针在分支前答腓总神经，进入前群和外侧群后才分别答深支、浅支。"]],
@@ -459,14 +477,14 @@ const challenges={
 "外侧苍白球":[["水平切开的大脑标本上，豆状核有深浅不同的几个部分。针尖在两条薄白质板之间，向外跨过一条就到最深色部分，向内跨过一条仍是浅色灰质。是哪一部分？","内侧苍白球 壳 尾状核头","壳的内侧紧接外侧苍白球，后者夹在壳与内侧苍白球之间。贴内囊的一层是内侧苍白球。"]],
 "内囊前肢":[["水平切开的大脑标本上，针尖位于弯折白质带的一段。由针尖向内经过一团灰质就到侧脑室前角。该段名称和内侧紧邻的灰质是哪组？","*内囊后肢;内邻尾状核头;内邻丘脑","能追到侧脑室前角的灰质是尾状核头。它与豆状核夹住内囊前肢。内囊后肢的内侧邻丘脑。"]],
 "内囊膝":[["水平切开的大脑标本中，白质带内侧紧邻的灰质由尾状核头变为丘脑。针尖正放在两段白质带相接处。该处的名称和弯折方向是哪组？","*内囊后肢;弯角顶点朝内;弯角顶点朝外","内囊前后两肢相接处叫内囊膝。弯角的顶点指向内侧，开口朝外，豆状核位于开口内。"]],
-"内囊后肢":[["水平切开的大脑标本上，从第三脑室外侧壁经过丘脑向外，针尖停在下一条宽白质带内。名称和继续向外遇到的灰质是哪组？","*内囊前肢;外邻豆状核;外邻尾状核头","从内向外依次经过丘脑、内囊后肢和豆状核。切换到前肢时，内侧的丘脑换成尾状核头，外侧仍为豆状核。"]],
+"内囊后肢":[["水平切开的大脑标本上，从第三脑室外侧壁经过丘脑向外，针尖停在下一条宽白质带内。这段白质带叫什么？继续向外紧邻哪团灰质？","*内囊前肢;外邻豆状核;外邻尾状核头","从内向外依次经过丘脑、内囊后肢和豆状核。切换到前肢时，内侧的丘脑换成尾状核头，外侧仍为豆状核。"]],
 "海马旁回":[["翻看大脑标本的颞叶底面，一条纵行脑回的前端向内钩曲。针尖沿这条脑回的中段向后追，哪组沟界符合它的位置？","?位于海马沟下方、侧副沟内侧;位于海马沟下方、侧副沟外侧;位于海马沟上方、侧副沟内侧;位于海马沟上方、侧副沟外侧","海马旁回位于海马沟下方、侧副沟内侧，前端形成钩。先找钩，再沿同一脑回向后追。"]],
-"楔叶":[["在大脑半球标本的内侧面，针尖在两条深沟夹出的三角形枕叶皮质上。以两沟相交处为起点，针尖应该落在哪个区域？","?顶枕沟后方，距状沟上方;顶枕沟后方，距状沟下方;顶枕沟前方，距状沟上方;顶枕沟前方，距状沟下方","顶枕沟划出楔叶的前界，距状沟划出下界。沿距状沟上唇向后找，才是楔叶。"]],
+"楔叶":[["大脑半球标本的内侧面，针尖标记一块三角形枕叶皮质。一条深沟从半球上缘向前下方延伸，与另一条通向枕极的深沟相交。标记区位于两沟的哪一侧？","?顶枕沟后方，距状沟上方;顶枕沟后方，距状沟下方;顶枕沟前方，距状沟上方;顶枕沟前方，距状沟下方","顶枕沟划出楔叶的前界，距状沟划出下界。沿距状沟上唇向后找，才是楔叶。"]],
 "颞横回":[["在大脑标本上，为观察初级听觉皮质所在的短脑回，已分开外侧沟两唇。针尖应贴着哪一唇的深面，沿什么方向找脑回？","?下唇深面，斜向内后方;上唇深面，斜向内后方;下唇深面，沿外侧沟长轴;上唇深面，沿外侧沟长轴","外侧沟下唇属于颞叶。颞横回藏在颞叶上面，从外前向内后斜行。沿沟长轴走的是外面可见的长脑回。"]],
 "中央旁小叶":[["在大脑标本上，顺着中央沟向上越过半球上缘，要把与下肢运动和感觉均有关的连续皮质圈出。哪种圈法符合这个小叶的范围？","?在内侧面，跨过中央沟上端前后;在内侧面，仅取中央沟上端前方;在上外侧面，跨过中央沟上端前后;在上外侧面，仅取中央沟上端后方","中央旁小叶在半球内侧面，中央前回、中央后回在这里相连。只圈一侧会漏掉另一部分。"]],
 "大脑中动脉":[["在大脑动脉标本上，从半球上外侧面多支皮质动脉逆向追踪，主干在岛叶表面附近分支。继续追至颈内动脉分叉处，应经过哪条沟或裂，主干从起点向哪走？","?外侧沟，自起点向外;外侧沟，自起点向内;大脑纵裂，自起点向外;大脑纵裂，自起点向内","大脑中动脉由颈内动脉向外进入外侧沟，沿岛叶表面分支。先分清两半球之间的纵裂与半球侧面的外侧沟。"]],
 "大脑镰":[["颅腔标本内，一片硬脑膜隔的下缘游离，沿它向后可追到另一片膜的上面。前一片的名称及两侧紧邻的结构是哪组？","*小脑幕;左右大脑半球;枕叶与小脑","大脑镰垂直伸入两半球之间，下缘游离，后方附于小脑幕上面。小脑幕隔开枕叶与小脑。"]],
-"小脑幕":[["颅腔标本后部的硬脑膜隔的游离缘围成切迹，中脑从这里通过。名称和膜两面的相邻结构是哪组？","*大脑镰;上邻枕叶，下邻小脑;两侧分别邻左、右大脑半球","沿中脑周围的切迹向外找，可见小脑幕托住枕叶并覆盖小脑。大脑镰纵向伸入左右半球之间。"]]
+"小脑幕":[["颅腔标本后部有一片硬脑膜隔，游离缘形成供中脑通过的切迹。哪一项正确描述这片膜的名称及其上、下方的相邻结构？","*大脑镰;上邻枕叶，下邻小脑;两侧分别邻左、右大脑半球","沿中脑周围的切迹向外找，可见小脑幕托住枕叶并覆盖小脑。大脑镰纵向伸入左右半球之间。"]]
 };
 function challenge(x){
  const [mcQ,rule,mcWhy]=randomItem(challenges[x.name]);
@@ -483,7 +501,7 @@ function challenge(x){
  return {mcQ,mcAnswer:choices[0],mcWhy,opts:shuffle(choices)}
 }
 function makeItem(x,mode){
- return {key:x.name,ans:'',flag:false,...(mode==='单选'?challenge(x):{opts:[]})}
+ return {key:x.name,ans:'',flag:false,...(mode==='单选'&&x.material!=='切片'?challenge(x):{opts:[]})}
 }
 function draw(prev=[],wrong=[],mode='单选'){
  prev=prev.map(activeName);wrong=wrong.map(activeName);
@@ -540,6 +558,12 @@ save('checks',checks);
 // 已答旧题继续按原题判分，未答题和干扰项更新为新版。
 if(!test.submitted)for(const item of test.items){
  if(filled(item))continue;
+ if(by[item.key].material==='切片'){
+  item.key=activeName(item.key);
+  item.opts=[];
+  delete item.mcQ;delete item.mcAnswer;delete item.mcWhy;
+  continue;
+ }
  if(item.key==='臂丛'){
   const choices=bank.filter(x=>plexusBranches.has(x.name)&&!test.items.some(y=>y.key===x.name));
   Object.assign(item,makeItem(randomItem(choices,x=>x.weight),test.mode),{flag:item.flag});
@@ -591,18 +615,36 @@ const plates={
  '85':['间脑 · 腹后核平面',683,970,{'腹后内侧核':[40,78,6,4],'腹后外侧核':[58,70,6,5]}]
 };
 const sectionIndex=new Map(Object.entries(plates).flatMap(([id,p])=>Object.keys(p[3]).map(k=>[k,id])));
-function sectionPhoto(name,review=false){
+const sliceSets={
+ s:['脊髓',['67c','颈髓'],['67t','胸髓'],['68','腰髓']],
+ m:['延髓',['69','锥体交叉'],['70','内侧丘系交叉'],['71','橄榄中部'],['72','橄榄上部']],
+ p:['脑桥',['73','面神经丘'],['75','三叉神经根']],
+ i:['中脑',['76','下丘'],['77','上丘'],['84m','上丘 · 切面定位对照']],
+ c:['小脑',['79','小脑深核']],
+ d:['间脑',['83','腹前核 VA'],['84','腹外侧核 VL'],['85all','腹后核 VP'],['77','内侧膝状体 · 中脑上丘层面'],['84m','中脑与间脑切面定位对照']]
+};
+function sliceGallery(name){
+ const group=by[name].g,set=sliceSets[group];
+ if(!set)return '';
+ const [area,...photos]=set,ref=sectionIndex.get(name),current=({'67':'67c','67b':'67t','85':'85all'})[ref]||ref;
+ const note=group==='d'?'VPM 为腹后内侧核，VPL 为腹后外侧核。第 85 页的标注在左半侧，练习图取自右半侧。':name==='绒球'?'本图展示小脑深核，供对照。原资料未在这张切片上标出绒球。':'';
+ return '<section class="atlas"><div class="atlasTitle"><strong>'+area+'切片原图</strong><span>'+photos.length+' 张 · 点图放大</span></div>'+
+ '<div class="atlasGrid">'+photos.map(([id,title])=>'<figure class="'+(id===current?'current':'')+'"><figcaption><b>'+title+'</b><small>'+(id===current?'当前图源 · ':'')+'第 '+parseInt(id)+' 页</small></figcaption>'+
+ '<button class="scope original" type="button" aria-label="放大'+title+'原图"><img src="assets/sections/'+id+'-key.webp" alt="'+title+' · 原图标注"></button></figure>').join('')+'</div>'+
+ (note?'<div class="atlasNote">'+note+'</div>':'')+'<small>陈睿佳《解剖实习总结》</small></section>'
+}
+function sectionPhoto(name,review=false,guide=false){
  const id=sectionIndex.get(name);if(!id)return '';
  const [title,w,h,points]=plates[id],page=parseInt(id),url='assets/sections/'+id+'.webp';
  function frame(k){
   const [x,y,a,b]=points[k];
-  return '<button type="button" class="scope" aria-label="放大圈选切片" style="--ratio:'+w/h+'"><img width="'+w+'" height="'+h+'" src="'+url+'" alt="切片辨认，目标在红圈内"><i style="left:'+x+'%;top:'+y+'%;width:'+2*a+'%;height:'+2*b+'%"></i></button>'
+  return '<button type="button" class="scope" aria-label="放大圈选切片" style="--ratio:'+w/h+'"><img width="'+w+'" height="'+h+'" src="'+url+'" alt="红圈标记的考查区域"><i style="left:'+x+'%;top:'+y+'%;width:'+2*a+'%;height:'+2*b+'%"></i></button>'
  }
  const stage='<div class="slideStage">'+frame(name)+'</div>';
- if(!review)return '<div class="slideBox">'+stage+'<small>红圈内为考查区域 · 点图放大</small></div>';
+ if(!review)return '<div class="slideBox">'+stage+'</div>';
  return '<div class="slideBox reviewPlate"><div class="slideHead">'+title+' · 点图放大</div>'+stage+
  '<div class="spots">'+Object.keys(points).map(k=>'<button data-spot="'+k+'" aria-pressed="'+(k===name)+'">'+k+'</button>').join('')+'</div>'+
- '<details open class="plateKey"><summary>查看原图标注 · 第 '+page+' 页</summary><button class="scope original" type="button" aria-label="放大原图标注"><img loading="lazy" src="assets/sections/'+page+'-key.webp" alt="'+title+'，原图标注"></button><small>陈睿佳《解剖实习总结》'+(page===85?' · 圈选图用右半侧，原标注在左侧。VPM 为腹后内侧核，VPL 为腹后外侧核。':'')+'</small></details></div>'
+ (guide?'</div>':'<details open class="plateKey"><summary>查看原图标注 · 第 '+page+' 页</summary><button class="scope original" type="button" aria-label="放大原图标注"><img loading="lazy" src="assets/sections/'+page+'-key.webp" alt="'+title+'，原图标注"></button><small>陈睿佳《解剖实习总结》'+(page===85?' · 圈选图用右半侧，原标注在左侧。VPM 为腹后内侧核，VPL 为腹后外侧核。':'')+'</small></details></div>')
 }
 const zoomBox=document.createElement('dialog');
 zoomBox.className='photoZoom';
@@ -616,48 +658,51 @@ document.addEventListener('click',e=>{
   plate.querySelectorAll('[data-spot]').forEach(b=>b.setAttribute('aria-pressed',b===spot));return
  }
  const frame=e.target.closest('button.scope');if(!frame)return;
- const clone=frame.cloneNode(true);
- clone.classList.add('zoomed');clone.setAttribute('aria-label','切换放大倍数');
- zoomBox.innerHTML='<div class="split"><b>点图切换放大倍数</b><button class="close" aria-label="关闭大图">×</button></div><div class="panner"></div>';
- const pan=zoomBox.querySelector('.panner');pan.append(clone);
+ const album=frame.closest('.atlas');
+ const photos=album?[...album.querySelectorAll('button.scope')]:[frame];
+ let index=photos.indexOf(frame);
+ zoomBox.innerHTML='<div class="split"><b aria-live="polite"></b><button class="close" aria-label="关闭大图">×</button></div><div class="panner"></div>'+
+ (photos.length>1?'<div class="galleryNav"><button type="button">上一张</button><span></span><button type="button">下一张</button></div>':'');
+ const pan=zoomBox.querySelector('.panner'),nav=zoomBox.querySelector('.galleryNav');
  zoomBox.querySelector('.close').onclick=()=>zoomBox.close();
- clone.onclick=ev=>{
-  const r=clone.getBoundingClientRect(),x=ev.detail?(ev.clientX-r.left)/r.width:.5,y=ev.detail?(ev.clientY-r.top)/r.height:.5;
-  clone.classList.toggle('larger');pan.scrollLeft=x*clone.offsetWidth-pan.clientWidth/2;pan.scrollTop=y*clone.offsetHeight-pan.clientHeight/2;
- };
- zoomBox.showModal();pan.scrollTop=0;pan.scrollLeft=0;
+ function show(delta){
+  index=(index+delta+photos.length)%photos.length;
+  const clone=photos[index].cloneNode(true),img=clone.querySelector('img');
+  clone.classList.add('zoomed');clone.setAttribute('aria-label','切换放大倍数');
+  zoomBox.querySelector('b').textContent=album?img.alt+' · 点图缩放':'点图切换放大倍数';
+  if(nav)nav.querySelector('span').textContent=(index+1)+' / '+photos.length;
+  img.loading='eager';
+  const size=()=>{if(img.naturalWidth)clone.style.setProperty('--aspect',img.naturalWidth/img.naturalHeight)};
+  img.onload=size;size();pan.replaceChildren(clone);
+  clone.onclick=ev=>{
+   const r=clone.getBoundingClientRect(),x=ev.detail?(ev.clientX-r.left)/r.width:.5,y=ev.detail?(ev.clientY-r.top)/r.height:.5;
+   clone.classList.toggle('larger');pan.scrollLeft=x*clone.offsetWidth-pan.clientWidth/2;pan.scrollTop=y*clone.offsetHeight-pan.clientHeight/2;
+  };
+  pan.scrollTop=0;pan.scrollLeft=0;
+ }
+ if(nav){nav.firstElementChild.onclick=()=>show(-1);nav.lastElementChild.onclick=()=>show(1)}
+ zoomBox.onkeydown=ev=>{if(nav&&['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();show(ev.key==='ArrowLeft'?-1:1)}};
+ show(0);zoomBox.showModal();
 });
 zoomBox.onclick=e=>{if(e.target===zoomBox)zoomBox.close()};
-zoomBox.onclose=()=>zoomBox.replaceChildren();
-const positionTasks={
- 皮质脊髓侧束:'红圈所示的下行纤维位于哪一区？',
- 锥体束:'红圈内大部分下行纤维在此处和交叉后分别位于哪里？',
- 斜方体及内侧丘系:'先说横穿中线的纤维，再说上行纤维。哪组名称和位置都符合红圈？',
- 三叉神经根:'红圈所示神经根连接脑桥的哪个部位？感觉根与运动根哪一束较粗？',
- 大脑脚底:'以黑质和脚间窝为参照，红圈的位置是哪一项？',
- 小脑上脚交叉:'红圈内的交叉出现在哪个层面？它与中脑水管的位置关系如何？',
- 内侧膝状体:'红圈结构在两个膝状体中偏哪侧？它与哪条纤维臂相连？',
- 孤束及核:'与另一组束及核相比，红圈内结构的名称和相对位置是哪组？',
- 三叉神经脊束及核:'红圈内这组结构叫什么？纤维束与核团怎样排列？',
- 侧角:'红圈内的结构叫什么？它与后角的位置关系如何？',
- 腹后内侧核:'红圈所示核团叫什么？主要接收哪一部位的感觉？',
- 腹后外侧核:'红圈所示核团叫什么？在腹后核群中偏向哪一侧？'
-};
+zoomBox.onclose=()=>{zoomBox.onkeydown=null;zoomBox.replaceChildren()};
 function photoQuestion(item,x){
- const stem=esc(item.mcQ||x.q);
- if(!sectionIndex.has(x.name))return '<h2 class="q" id="question">'+stem+'</h2>';
- const prompt=!item.mcAnswer?'请写出红圈所示的结构名称。':item.mcAnswer===item.key?'红圈所示的结构是哪一项？':positionTasks[item.key]||'哪一项的名称和描述都符合红圈所示的结构？';
- return sectionPhoto(x.name)+'<h2 class="q photoPrompt" id="question">'+prompt+'</h2><details class="slideHint"><summary>查看文字线索</summary>'+stem+'</details>'
+ if(!sectionIndex.has(x.name))return '<h2 class="q" id="question">'+esc(item.mcQ||x.q)+'</h2>';
+ return sectionPhoto(x.name)+'<h2 class="q photoPrompt" id="question">这是什么？</h2>'
+}
+function answerField(item){
+ const legacy=item.mcAnswer&&filled(item);
+ return '<input aria-labelledby="question" id="reply" class="field wide" autocomplete="off" maxlength="64" value="'+esc(legacy?'':item.ans)+'" placeholder="'+(legacy?'旧版已作答，输入可替换':'请输入结构名称')+'">'
 }
 
 function exam(){
- const i=test.i,item=test.items[i],x=by[item.key],choice=test.mode==='单选';
- app.innerHTML=`<div class="split hero"><div><h1>期末标本模拟考</h1><p class="sub">每套 15 题 · 切片看图辨认，大体标本按文字辨认</p></div>
- <div class="controls"><div class="seg">${['单选','默写'].map(m=>'<button data-act="mode" data-val="'+m+'" aria-pressed="'+(test.mode===m)+'" class="'+(test.mode===m?'on':'')+'">'+m+'模式</button>').join('')}</div><button data-act="again">换一套</button></div></div>
- <div class="grid"><section class="panel paper"><div class="split"><div class="meta"><span><b>${pad(i+1)}</b> / 15</span><span class="tag">${x.material}辨认</span></div>
+ const i=test.i,item=test.items[i],x=by[item.key],choice=test.mode==='单选'&&x.material!=='切片';
+ app.innerHTML=`<div class="split hero"><div><h1>期末标本模拟考</h1><p class="sub">每套 15 题 · 混合模式下切片填空，文字题单选</p></div>
+ <div class="controls"><div class="seg">${['单选','默写'].map(m=>'<button data-act="mode" data-val="'+m+'" aria-pressed="'+(test.mode===m)+'" class="'+(test.mode===m?'on':'')+'">'+(m==='单选'?'混合模式':'默写模式')+'</button>').join('')}</div><button data-act="again">换一套</button></div></div>
+ <div class="grid"><section class="panel paper"><div class="split"><div class="meta"><span><b>${pad(i+1)}</b> / 15</span><span class="tag">${choice?'单选题':'填空题'}</span></div>
  <button class="mark ${item.flag?'marked':''}" data-act="flag" aria-pressed="${item.flag}"><i class="flag"></i>${item.flag?'已标记':'标记本题'}</button></div>
  ${photoQuestion(item,x)}
- ${choice?'<div class="answers" role="group" aria-labelledby="question">'+item.opts.map((o,k)=>'<button data-act="pick" data-val="'+k+'" class="pick" aria-pressed="'+(item.ans===o)+'"><span>'+'ABCD'[k]+'</span>'+esc(o)+'</button>').join('')+'</div>':'<label for="reply" class="muted">结构名称</label><input id="reply" class="field wide" autocomplete="off" maxlength="64" value="'+esc(item.ans)+'" placeholder="请输入结构名称"><p class="muted hint">'+(pairs[item.key]?'请写全两部分，用“及”或顿号连接，顺序不限。':'可填写常用别名，交卷后可复核判分。')+'</p>'}
+ ${choice?'<div class="answers" role="group" aria-labelledby="question">'+item.opts.map((o,k)=>'<button data-act="pick" data-val="'+k+'" class="pick" aria-pressed="'+(item.ans===o)+'"><span>'+'ABCD'[k]+'</span>'+esc(o)+'</button>').join('')+'</div>':answerField(item)}
  <div class="split actions"><button data-act="prev" ${i?'':'disabled'}>上一题</button><small>${choice?'按 A–D 选择，方向键切题':'按回车键继续'}</small><button class="black" data-act="next">${i===14?'检查并交卷':'下一题'}</button></div></section>
  <aside class="panel side"><div class="clock split"><span class="muted">本次用时</span><span class="digit" id="clock">${time(test.elapsed)}</span></div><div id="sheet">${sheet()}</div>
  <div class="legend"><i class="sq done"></i>已答<i class="sq"></i>未答<i class="pinicon"></i>已标记</div><button class="black wide submit" data-act="submit">提交试卷</button>
@@ -801,7 +846,7 @@ function showGuide(name){
  const links=(guideSources[name]||guideSources[x.g]).map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>').join('');
  dlg.classList.add('guide');
  modal(name,
-  sectionPhoto(name,true)+
+  sectionPhoto(name,true,true)+sliceGallery(name)+
   '<div class="firstLook"><strong>'+groups[x.g]+' · '+x.material+'　快速定位</strong><p>'+tip+'</p></div>'+
   (seen.size?'<p class="termHint">点带虚线的词看白话解释，再点一次收起。</p>':'')+steps+
   '<div class="guideFooter"><details><summary>看完再试一次</summary><p>'+x.q+'</p><p>'+x.ex+'</p>'+
@@ -856,10 +901,10 @@ function detail(r,i,editable=false){
 }
 function result(){
  const n=count(test);
- app.innerHTML=`<div class="split hero"><div><h1>本次成绩</h1><p class="sub">${test.mode}模式　用时 ${time(test.elapsed)}　正确率 ${Math.round(n/15*100)}%</p></div>
+ app.innerHTML=`<div class="split hero"><div><h1>本次成绩</h1><p class="sub">${test.mode==='单选'?'混合':'默写'}模式　用时 ${time(test.elapsed)}　正确率 ${Math.round(n/15*100)}%</p></div>
  <div class="row"><button data-act="history">考试记录</button><button class="black" data-act="again">再考一套</button></div></div>
  <div class="panel review"><div class="split"><div><span class="big">${n}</span> / 15 题正确</div><button data-act="errors">错题本</button></div>${track(n/15*100)}<div class="split" style="margin:20px 0"><h2>逐题复盘</h2><button data-act="miss">${onlyWrong?'显示全部':'只看错题（'+(15-n)+'）'}</button></div>
- ${test.items.map((r,i)=>onlyWrong&&correct(r)?'':detail(r,i,test.mode==='默写')).join('')||'<p class="empty">本次全部答对。</p>'}</div>`
+ ${test.items.map((r,i)=>onlyWrong&&correct(r)?'':detail(r,i,!r.opts?.length)).join('')||'<p class="empty">本次全部答对。</p>'}</div>`
 }
 function misses(){
  const seen=new Map();for(const p of historyList)for(const r of p.items)if(!seen.has(activeName(r.key)))seen.set(activeName(r.key),r);
@@ -873,13 +918,14 @@ function info(){
  modal('题库说明',`<p>共 ${bank.length} 个辨认考点。范围取自《期末标本考试往年频谱》（22 级之前）和《实习考试重点总结》。排除资料中明确不考的内容。</p>
  <p>每套 15 题。心脏、上半身动脉、下半身动脉各 1 题，静脉随机 0～1 题。视器 1 题，脊神经上、下半身各 1 题，头颈部神经 1 题。脊髓 1 题，脑干 2～3 题，小脑深核、间脑各 1 题，其余 2 题考查端脑、脑膜等结构。</p>
  <p>臂丛按五条分支出题，分别为腋神经、正中神经、尺神经、肌皮神经、桡神经。复习打卡时搜索“臂丛”可集中练习这五项。</p>
- <p>脊髓、小脑、脑干（延髓、脑桥、中脑）和间脑考切片。端脑和脑膜考大体标本，深部结构在切开的大脑标本上辨认。其中 33 个考点配有陈睿佳《解剖实习总结》中的切片图。红圈用于定位，不代表结构边界。绒球和大体标本题保留文字。复习打卡与交卷复盘可查看原图标注。</p>
+ <p>脊髓、小脑、脑干（延髓、脑桥、中脑）和间脑考切片。端脑和脑膜考大体标本，深部结构在切开的大脑标本上辨认。其中 33 个考点配有陈睿佳《解剖实习总结》中的切片图。切片图只圈出考查区域，填入结构名称即可。绒球和大体标本题保留文字。打卡详情按部位列出同组切片原图，放大后可用左右方向键或翻页按钮对照。交卷复盘可查看本题原图标注。</p>
  <p>单选题考查相邻结构的辨认。选项同时给出名称和位置、走行或层次时，两部分都要符合题干。交卷后可展开每题查看辨认依据。</p>
  <p>同类考点按往年记录次数和课堂重点加权。未标次数的考点保留基础权重。每套题内答案不重复，换卷时降低上一套考点的权重。</p>
- <p>孤束及核、斜方体及内侧丘系、三叉神经脊束及核各按一题和一个打卡项统计。单选和默写共用题库。默写支持部分同义名，交卷后可自行复核。复习打卡独立记录，考试不会自动打卡。</p>
+ <p>孤束及核、斜方体及内侧丘系、三叉神经脊束及核各按一题和一个打卡项统计。混合模式下文字题单选，切片题填空。默写模式下全部填空。填空支持部分同义名，交卷后可自行复核。复习打卡独立记录，考试不会自动打卡。</p>
  <p class="muted">部分定位线索核对参考　<a href="https://www.neuroanatomy.ca/syllabi/Brainstem_2026.pdf" target="_blank" rel="noopener">脑干</a>、<a href="https://www.ncbi.nlm.nih.gov/books/NBK10950/" target="_blank" rel="noopener">丘脑</a>、<a href="https://www.ncbi.nlm.nih.gov/books/NBK545251/" target="_blank" rel="noopener">小脑</a>、<a href="https://teachmeanatomy.info/lower-limb/nerves/lumbar-plexus/" target="_blank" rel="noopener">腰丛</a>、<a href="https://teachmeanatomy.info/neck/vessels/arterial/external-carotid-artery/" target="_blank" rel="noopener">颈外动脉</a>、<a href="https://www.ncbi.nlm.nih.gov/books/NBK542181/" target="_blank" rel="noopener">内囊</a></p>`)
 }
 function choose(k){
+ if(by[test.items[test.i].key].material==='切片')return;
  const r=test.items[test.i];r.ans=r.opts[k]===r.ans?'':r.opts[k];
  document.querySelectorAll('.pick').forEach((b,i)=>b.setAttribute('aria-pressed',r.ans===r.opts[i]));$('#sheet').innerHTML=sheet();persist()
 }
@@ -887,7 +933,10 @@ function jump(i){test.i=Math.max(0,Math.min(14,i));exam();persist();if(window.sc
 function navigate(){tick();persist();view=location.hash==='#study'?'study':'exam';since=Date.now();render(true)}
 window.addEventListener('hashchange',navigate);
 document.addEventListener('input',e=>{
- if(e.target.id==='reply'){test.items[test.i].ans=e.target.value;$('#sheet').innerHTML=sheet();persist()}
+ if(e.target.id==='reply'){
+  const r=test.items[test.i];
+  if(r.mcAnswer){delete r.mcQ;delete r.mcWhy;delete r.mcAnswer;r.opts=[];e.target.placeholder='请输入结构名称'}
+  r.ans=e.target.value;$('#sheet').innerHTML=sheet();persist()}
  if(e.target.id==='find'){search=e.target.value;list()}
 });
 document.addEventListener('change',e=>{
@@ -908,7 +957,7 @@ document.addEventListener('click',e=>{
   test.items=test.items.map(r=>makeItem(by[activeName(r.key)],val));
   test.mode=val;persist();exam()
  }else newPaper(val||test.mode)
- }else modal(act==='mode'?'切换为'+val+'模式？':'重新抽题？','<p>将替换当前试卷，未提交的答案和标记会清空。复习打卡记录保持不变。</p>','<button class="black" data-act="replace" data-val="'+(val||test.mode)+'">确认换卷</button>');break;
+ }else modal(act==='mode'?'切换为'+(val==='单选'?'混合':val)+'模式？':'重新抽题？','<p>将替换当前试卷，未提交的答案和标记会清空。复习打卡记录保持不变。</p>','<button class="black" data-act="replace" data-val="'+(val||test.mode)+'">确认换卷</button>');break;
  case 'replace':newPaper(val);break;
  case 'flag':test.items[test.i].flag=!test.items[test.i].flag;persist();exam();break;
  case 'jump':jump(k);break;
@@ -924,7 +973,7 @@ document.addEventListener('click',e=>{
  case 'override':
  test.items[k].override=!test.items[k].override;historyList=historyList.map(p=>p.submitted===test.submitted?test:p);persist();save('history',historyList);result();if(!onlyWrong)document.querySelectorAll('.result')[k].open=true;break;
  case 'history':
- modal('考试记录',historyList.map((p,i)=>'<div class="split hist"><div><b>'+count(p)+' / 15</b>　'+p.mode+'<br><small>'+day(p.submitted)+'　用时 '+time(p.elapsed)+'</small></div><button data-act="old" data-val="'+i+'">查看</button></div>').join('')||'<p>交卷后会在这里保留最近 100 次成绩。</p>');break;
+ modal('考试记录',historyList.map((p,i)=>'<div class="split hist"><div><b>'+count(p)+' / 15</b>　'+(p.mode==='单选'&&p.items.some(i=>by[i.key].material==='切片'&&!i.opts?.length)?'混合':p.mode)+'<br><small>'+day(p.submitted)+'　用时 '+time(p.elapsed)+'</small></div><button data-act="old" data-val="'+i+'">查看</button></div>').join('')||'<p>交卷后会在这里保留最近 100 次成绩。</p>');break;
  case 'old':modal('试卷复盘','<p>'+day(historyList[k].submitted)+'　'+count(historyList[k])+' / 15 题正确</p>'+historyList[k].items.map((r,i)=>detail(r,i)).join('')+'<button class="wide" data-act="history">返回考试记录</button>');break;
  case 'errors':{const bad=misses();modal('错题本','<p class="muted">最近 100 套试卷中，最后一次未答对的考点。再次答对后自动移出。</p>'+(bad.map((r,i)=>detail(r,i)).join('')||'<p>目前没有错题。</p>')+(bad.length&&test.submitted?'<button class="wide black" data-act="redo">错题优先组卷（15 题）</button>':''));break}
  case 'redo':newPaper(test.mode,misses().map(r=>r.key));break;
@@ -936,9 +985,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(zoomBox.open||e.target.tagName==='SELECT'||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||dlg.open||view!=='exam'||test.submitted||e.repeat)return;
- if(e.target.id==='reply'){if(e.key==='Enter'){e.preventDefault();if(test.i===14)submit();else {jump(test.i+1);$('#reply').focus()}}return}
+ if(e.target.id==='reply'){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(test.i===14)submit();else {jump(test.i+1);$('#reply')?.focus()}}return}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(test.i+(e.key==='ArrowRight'?1:-1))}
- if(test.mode==='单选'&&/^[a-d]$/i.test(e.key))choose('abcd'.indexOf(e.key.toLowerCase()))
+ if(test.mode==='单选'&&by[test.items[test.i].key].material!=='切片'&&/^[a-d]$/i.test(e.key))choose('abcd'.indexOf(e.key.toLowerCase()))
 });
 persist();render();
 </script>
